@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quadro Carrossel · editor de carrossel e stories pro Instagram</title>
+<meta name="description" content="Editor no navegador pra montar carrossel e stories do Instagram. Solta foto, vídeo e texto na mesa, arrasta pras lâminas e exporta fatiado, na ordem de postar. Grátis pra começar.">
+<link rel="canonical" href="https://quadrotec.com.br/carrossel/">
+<meta name="theme-color" content="#07110b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Quadro Tec">
+<meta property="og:url" content="https://quadrotec.com.br/carrossel/">
+<meta property="og:title" content="Quadro Carrossel · a ferramenta pra contar histórias em carrossel">
+<meta property="og:description" content="Foto, vídeo e texto numa mesa só. Arrasta pras lâminas e exporta na ordem de postar. Direto no navegador, grátis pra começar.">
+<meta property="og:image" content="https://quadrotec.com.br/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quadro Carrossel. A ferramenta pra contar histórias em carrossel.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quadrotec.com.br/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(/assets/fontes/HostGrotesk-latin.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Host Grotesk";src:url(/assets/fontes/HostGrotesk-latinext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --abismo:#07110b;
+  --fundo2:#0a1610;
+  --faceta:#0e1d15;
+  --gelo:#e6efea;
+  --nevoa:#9db0a5;
+  --fio:rgba(196,224,209,.13);
+  --fio-forte:rgba(196,224,209,.24);
+  --luz:#9db34c;
+  --oliva:#758638;
+  --brilho:#d6e8a2;
+  --tit:"Anybody", "Host Grotesk", sans-serif;
+  --txt:"Host Grotesk", sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+  --nav:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--abismo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--abismo);color:var(--gelo);font-family:var(--txt);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+::selection{background:var(--luz);color:var(--abismo)}
+:focus-visible{outline:2px solid var(--brilho);outline-offset:3px;border-radius:6px}
+
+/* ---------- tipografia ---------- */
+.tit{font-family:var(--tit);font-stretch:142%;font-weight:860;letter-spacing:-.012em;line-height:.98;text-wrap:balance}
+.olho{font-family:var(--txt);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--luz)}
+.corpo{color:var(--nevoa);max-width:34em;text-wrap:pretty}
+
+/* ---------- botão pílula ---------- */
+.pilula{display:inline-flex;align-items:center;gap:.6em;height:52px;padding:0 26px;border-radius:999px;background:var(--luz);color:#0b1a0f;font:650 16px/1 var(--txt);text-decoration:none;letter-spacing:.005em;box-shadow:inset 0 1px 0 rgba(246,250,240,.38),inset 0 -1px 0 rgba(30,48,14,.25);transition:background .25s,transform .25s}
+.pilula:hover{background:var(--brilho)}
+.pilula:active{transform:translateY(1px)}
+.pilula svg{width:16px;height:16px;transition:transform .25s}
+.pilula:hover svg{transform:translateX(3px)}
+.pilula.peq{height:40px;padding:0 18px;font-size:14px}
+.pilula.vazada{background:transparent;color:var(--gelo);box-shadow:inset 0 0 0 1px var(--fio-forte),inset 0 1px 0 rgba(236,244,230,.08)}
+.pilula.vazada:hover{box-shadow:inset 0 0 0 1px var(--luz);color:var(--brilho)}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter);background:linear-gradient(var(--abismo) 30%,rgba(7,17,11,0));}
+.nav .logo{width:118px;color:var(--luz)}
+.nav .direita{display:flex;align-items:center;gap:22px}
+.nav .direita a.txt{font-size:14px;color:var(--nevoa);text-decoration:none}
+.nav .direita a.txt:hover{color:var(--gelo)}
+
+/* ============ CENA 1 · LAPIDAÇÃO ============ */
+.lapide{position:relative;height:330vh}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1300px;perspective-origin:50% 45%}
+.marca{--lw:min(84vw,940px);position:absolute;left:50%;top:var(--marca-top,24%);width:var(--lw);height:calc(var(--lw)*.18536*1.32);transform:translateX(-50%);transform-style:preserve-3d}
+.lam{--sw:calc(var(--lw)*.18536);position:absolute;top:0;left:calc(50% + var(--k)*var(--lw)*.20367 - var(--sw)/2);width:var(--sw);height:100%;transform-style:preserve-3d;
+  transform:translate3d(var(--dx,0px),var(--dy,0px),var(--z,0px)) rotateY(var(--ry,0deg));will-change:transform}
+.lam svg{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-50%);color:var(--luz);fill:var(--luz)}
+/* a placa é vidro escuro: base calma, aresta fina, e um reflexo especular que só aparece
+   quando o ângulo da faceta encontra a luz (calculado no script a partir do giro de cada lâmina) */
+.placa{position:absolute;inset:0;border-radius:3px;overflow:hidden;opacity:var(--pa,0);
+  background:linear-gradient(180deg,#0f2118 0%,#0a1710 60%,#08130d 100%);
+  box-shadow:inset 0 0 0 1px rgba(214,232,162,.09),inset 0 1px 0 rgba(230,239,234,.07)}
+.placa .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:var(--pf,0);will-change:opacity}
+.placa .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,11,.42),rgba(7,17,11,.7));opacity:var(--pf,0)}
+.placa .spec{position:absolute;top:-10%;bottom:-10%;left:-100%;width:300%;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(102deg,rgba(214,232,162,0) 36%,rgba(214,232,162,.035) 43%,rgba(236,244,230,.13) 49.4%,rgba(246,250,240,.2) 50%,rgba(236,244,230,.13) 50.6%,rgba(214,232,162,.035) 57%,rgba(214,232,162,0) 64%);
+  transform:translate3d(var(--sx,0%),0,0);opacity:var(--sp,0);will-change:transform,opacity}
+.placa::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(var(--la,160deg),rgba(236,244,230,.62),rgba(214,232,162,.12) 28%,rgba(214,232,162,0) 55%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:var(--sp,0)}
+
+.abre{position:absolute;left:0;right:0;top:var(--copy-top,44%);padding:0 var(--gutter);text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:var(--co,1);transform:translateY(var(--cy,0px));will-change:opacity,transform}
+.abre h1{font-size:clamp(30px,4.3vw,62px);max-width:17em}
+.abre .corpo{font-size:clamp(16px,1.35vw,19px);text-align:center;max-width:32em}
+.abre .aviso{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--nevoa)}
+.abre .aviso svg{width:30px;height:18px;flex:none;color:var(--luz)}
+.legenda-fita{position:absolute;left:0;right:0;bottom:12vh;text-align:center;padding:0 var(--gutter);opacity:var(--lo,0);transform:translateY(calc((1 - var(--lo,0))*14px))}
+.legenda-fita .tit{font-size:clamp(22px,3vw,40px)}
+.legenda-fita p{margin-top:12px;color:var(--nevoa);font-size:16px}
+.rola{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--fio-forte),transparent);opacity:var(--co,1)}
+
+/* ============ CENA 2 · A TELA DE VERDADE ============ */
+.vitrine{position:relative;height:230vh;view-timeline:--vit block}
+.vitrine .palco2{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vh,48px);padding:calc(var(--nav) + 8px) var(--gutter) 32px;overflow:hidden}
+.vitrine header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.vitrine h2{font-size:clamp(24px,2.9vw,42px);max-width:24em}
+.vitrine header .corpo{text-align:center}
+.moldura{position:relative;width:min(100%,1180px,calc((100svh - 240px)*1.6));aspect-ratio:1440/900;perspective:1800px}
+.tela{position:absolute;inset:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -30px rgba(0,0,0,.8);transform-origin:50% 100%;
+  transform:rotateX(calc((1 - var(--t,1))*34deg)) rotateZ(calc((1 - var(--t,1))*-5deg)) scale(calc(.8 + .2*var(--t,1))) translateY(calc((1 - var(--t,1))*7%))}
+.tela img{width:100%;height:100%;object-fit:cover}
+.tela::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;box-shadow:inset 0 1px 0 rgba(236,244,230,.16),inset 0 0 0 1px rgba(236,244,230,.04)}
+.tela::after{content:"";position:absolute;inset:-10% -60%;mix-blend-mode:screen;pointer-events:none;opacity:calc(1 - var(--t,1));
+  background:linear-gradient(104deg,rgba(230,239,234,0) 38%,rgba(230,239,234,.025) 45%,rgba(236,244,230,.085) 50%,rgba(230,239,234,.025) 55%,rgba(230,239,234,0) 62%);transform:translateX(calc((var(--t,1) - .5)*90%))}
+.marcador{position:absolute;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--gelo);white-space:nowrap;opacity:var(--m,0);transition:opacity .4s}
+.marcador i{display:block;width:9px;height:9px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 4px rgba(157,179,76,.25)}
+.marcador span{padding:6px 12px;border-radius:999px;background:rgba(7,17,11,.86);box-shadow:inset 0 0 0 1px var(--fio-forte)}
+.mk-laminas{left:38%;top:31%}
+.mk-mesa{left:18%;top:73%}
+.mk-export{right:2%;top:7.5%;flex-direction:row-reverse}
+
+@supports (animation-timeline: view()){
+  .sda .tela{animation:endireita linear both;animation-timeline:--vit;animation-range:entry 35% contain 45%}
+  .sda .tela::after{animation:reflexo linear both;animation-timeline:--vit;animation-range:entry 35% contain 60%}
+  .sda .marcador{transition:none;animation:surge linear both;animation-timeline:--vit;animation-range:contain 45% contain 62%}
+}
+@keyframes endireita{from{transform:rotateX(34deg) rotateZ(-5deg) scale(.8) translateY(7%)}to{transform:none}}
+@keyframes reflexo{from{transform:translateX(-45%);opacity:0}30%{opacity:1}75%{opacity:.8}to{transform:translateX(55%);opacity:0}}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+
+/* ============ CAPÍTULOS ============ */
+.capitulos{padding:clamp(60px,12vh,140px) var(--gutter) 0;max-width:1320px;margin:0 auto}
+.cap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;padding:clamp(56px,10vh,120px) 0;position:relative}
+.cap::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--fio);transform-origin:0 50%;transform:scaleX(var(--f,1));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cap .texto{display:flex;flex-direction:column;gap:18px}
+.cap h3{font-size:clamp(26px,2.6vw,40px)}
+.cap .selo{align-self:flex-start;font-size:12px;font-weight:600;color:var(--brilho);padding:5px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(214,232,162,.35)}
+@supports (animation-timeline: view()){
+  .sda .cap::before{animation:fio linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+}
+@keyframes fio{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.demo{position:relative;aspect-ratio:1.6;border-radius:14px;background:var(--fundo2);box-shadow:inset 0 0 0 1px var(--fio);overflow:hidden}
+.demo *{animation-play-state:paused}
+.demo.ativo *{animation-play-state:running}
+.rot{position:absolute;font-size:12px;font-weight:600;color:var(--nevoa);letter-spacing:.01em}
+
+/* demo mesa */
+.mesa .lamina{position:absolute;top:16%;width:20%;aspect-ratio:4/5;left:calc(20% + var(--i)*20.5%);background:rgba(230,239,234,.075);box-shadow:inset 0 0 0 1px rgba(230,239,234,.16)}
+.mesa .lamina img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* acender: a aresta da lâmina pega luz quando a foto pousa, e apaga devagar */
+.mesa .lamina::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(214,232,162,.7),inset 0 1px 0 rgba(246,250,240,.5),0 0 0 1px rgba(157,179,76,.18);opacity:0}
+.mesa .l1::after{animation:acende 6s infinite}
+.mesa .item{position:absolute;width:15%;aspect-ratio:4/5;height:auto;border-radius:2px;object-fit:cover;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.mesa .ia{left:6%;top:63%;z-index:2;transform:rotate(-7deg);animation:arrasta 6s infinite cubic-bezier(.6,0,.2,1)}
+.mesa .ib{left:78%;top:58%;transform:rotate(5deg)}
+.mesa .ic{left:24%;top:72%;width:12%;transform:rotate(3deg)}
+.mesa .id{left:63%;top:73%;width:11%;transform:rotate(-4deg)}
+.mesa .l2 b{position:absolute;left:12%;right:12%;top:74%;height:7%;background:rgba(246,250,240,.9);border-radius:1px}
+@keyframes arrasta{
+  0%,12%{transform:translate(0,0) rotate(-7deg)}
+  42%,80%{transform:translate(247%,-140%) rotate(0deg) scale(1.333)}
+  92%,100%{transform:translate(0,0) rotate(-7deg);opacity:1}
+}
+@keyframes acende{0%,41%{opacity:0}46%{opacity:.85;animation-timing-function:cubic-bezier(.3,0,.2,1)}78%{opacity:.18}90%,100%{opacity:0}}
+
+/* demo emenda */
+.emenda .trio{position:absolute;left:12%;right:12%;top:46%;transform:translateY(-50%);display:flex}
+.emenda .pedaco{position:relative;flex:none;width:33.333%;aspect-ratio:4/5;overflow:hidden;animation:separa 7s infinite cubic-bezier(.65,0,.25,1)}
+.emenda .pedaco img{position:absolute;top:0;height:100%;width:300%;max-width:none;left:calc(var(--i)*-100%);object-fit:cover}
+.emenda .p0{--dir:-1}.emenda .p1{--dir:0}.emenda .p2{--dir:1}
+.emenda .p1::before,.emenda .p1::after{content:"";position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(230,239,234,.6);z-index:1;opacity:0;animation:costura 7s infinite}
+.emenda .p1::before{left:0}.emenda .p1::after{right:0}
+@keyframes separa{0%,30%{transform:translateX(0)}45%,78%{transform:translateX(calc(var(--dir)*18%))}92%,100%{transform:translateX(0)}}
+@keyframes costura{0%,8%{opacity:0}14%,30%{opacity:1}40%,100%{opacity:0}}
+
+/* demo roleta */
+.roleta .caixa{position:absolute;top:10%;bottom:16%;left:50%;aspect-ratio:4/5;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte)}
+.roleta .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:gira 3.2s infinite steps(1,end);animation-delay:calc(var(--i)*.8s)}
+.roleta .foto:first-child{opacity:1}
+@keyframes gira{0%{opacity:1}25%,100%{opacity:0}}
+.roleta .barra{position:absolute;left:50%;bottom:9%;width:28%;height:2px;transform:translateX(-50%);background:var(--fio)}
+.roleta .barra::after{content:"";position:absolute;inset:0;background:var(--luz);transform-origin:0 50%;animation:enche 3.2s infinite linear}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.roleta .rot{bottom:3.4%;left:0;right:0;text-align:center}
+
+/* demo exportar */
+.exporta .fl{position:absolute;top:7%;left:calc(10% + var(--i)*16%);width:16%;aspect-ratio:4/5;height:auto;object-fit:cover;
+  animation:fatia 8s infinite cubic-bezier(.65,0,.25,1);animation-delay:calc(var(--i)*.12s)}
+.exporta .nome{position:absolute;top:84%;left:calc(6% + var(--i)*18%);width:14%;text-align:center;font-size:clamp(9px,.9vw,12px);font-weight:600;color:var(--gelo);opacity:0;animation:nome 8s infinite;animation-delay:calc(var(--i)*.12s)}
+.exporta .corte{position:absolute;top:4%;height:42%;width:1px;left:calc(10% + var(--i)*16%);background:linear-gradient(rgba(214,232,162,0),rgba(214,232,162,.8) 30% 70%,rgba(214,232,162,0));opacity:0;animation:corte 8s infinite}
+@keyframes fatia{
+  0%,14%{transform:translate(0,0) scale(1)}
+  26%,32%{transform:translateX(calc((var(--i) - 2)*9%))}
+  50%,86%{transform:translate(calc(-25% + var(--i)*12.5%),148%) scale(.875)}
+  96%,100%{transform:translate(0,0) scale(1)}
+}
+@keyframes nome{0%,48%{opacity:0}56%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes corte{0%,10%{opacity:0;transform:scaleY(.2)}16%{opacity:1;transform:scaleY(1)}24%,100%{opacity:0}}
+
+/* ============ FORMATOS E O RESTO ============ */
+.resto{padding:clamp(56px,10vh,120px) var(--gutter);max-width:1320px;margin:0 auto;border-top:1px solid var(--fio)}
+.resto h3{font-size:clamp(26px,3vw,42px);max-width:14em}
+.formatos{display:flex;align-items:flex-end;gap:clamp(18px,4vw,56px);margin:44px 0 56px;flex-wrap:wrap}
+.formato{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.formato .forma{height:auto;width:var(--w);aspect-ratio:var(--r);box-shadow:inset 0 0 0 1px rgba(196,224,209,.16),inset 0 1px 0 rgba(236,244,230,.2);background:linear-gradient(160deg,rgba(236,244,230,.06),rgba(236,244,230,0) 45%),linear-gradient(180deg,#10211a,#0a1610)}
+.formato .forma{position:relative;overflow:hidden}
+.formato .forma img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.formato .forma::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(236,244,230,.1),inset 0 1px 0 rgba(236,244,230,.28);pointer-events:none}
+.formato b{font-family:var(--tit);font-stretch:130%;font-weight:800;font-size:20px}
+.formato span{font-size:13px;color:var(--nevoa);margin-top:-8px}
+.lista{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--fio)}
+.lista li{padding:22px 24px 22px 0;border-bottom:1px solid var(--fio);display:flex;flex-direction:column;gap:6px}
+.lista li:nth-child(odd){border-right:1px solid var(--fio)}
+.lista li:nth-child(even){padding-left:24px}
+.lista strong{font-weight:650;font-size:18px}
+.lista span{color:var(--nevoa);font-size:15px}
+
+/* ============ GRÁTIS x PRO ============ */
+.planos{padding:clamp(70px,12vh,150px) var(--gutter);max-width:1320px;margin:0 auto}
+.planos > header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(36px,6vh,64px)}
+.planos h2{font-size:clamp(32px,5vw,72px);max-width:12em}
+.dupla{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--fio-forte);border-bottom:1px solid var(--fio-forte)}
+.plano{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:22px;position:relative}
+.plano + .plano{border-left:1px solid var(--fio-forte)}
+.plano.pro{background:linear-gradient(180deg,#0d1c14,var(--abismo));overflow:hidden;isolation:isolate}
+/* aresta de cima acesa, apagando pras pontas */
+.plano.pro::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,rgba(214,232,162,0),rgba(214,232,162,.55) 50%,rgba(214,232,162,0));transform:translateX(calc(var(--px,0)*18%));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* reflexo largo e fraco que acompanha o ponteiro */
+.plano.pro::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:200%;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(104deg,rgba(214,232,162,0) 30%,rgba(214,232,162,.025) 42%,rgba(226,238,214,.06) 50%,rgba(214,232,162,.025) 58%,rgba(214,232,162,0) 70%);
+  transform:translateX(calc(var(--px,0)*14%));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.plano .topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.plano h3{font-size:clamp(30px,3.6vw,52px)}
+.plano .estado{font-size:13px;font-weight:600;color:var(--nevoa)}
+.plano.pro .estado{color:var(--brilho)}
+.plano ul{list-style:none;display:flex;flex-direction:column}
+.plano li{padding:12px 0;border-top:1px solid var(--fio);display:flex;gap:12px;align-items:baseline}
+.plano li::before{content:"";flex:none;width:8px;height:10px;background:var(--luz);transform:translateY(1px)}
+.plano.gratis li::before{background:transparent;box-shadow:inset 0 0 0 1px var(--luz)}
+.plano .nota{font-size:15px;color:var(--nevoa)}
+.plano .pilula{align-self:flex-start;margin-top:auto}
+
+/* ============ QUEM FAZ ============ */
+.quem{padding:clamp(70px,12vh,140px) var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;position:relative;overflow:hidden}
+.quem .logo-grande{width:min(88vw,760px);color:var(--luz)}
+.quem h2{font-size:clamp(26px,3.6vw,48px);max-width:15em}
+.quem .corpo{text-align:center}
+.quem .contato{font-size:15px;color:var(--nevoa)}
+.quem .contato a{color:var(--gelo);text-decoration-color:var(--luz);text-underline-offset:4px}
+
+footer{border-top:1px solid var(--fio);padding:28px var(--gutter) calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px;color:var(--nevoa)}
+footer .legal{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer a{color:var(--nevoa);text-underline-offset:3px}
+footer a:hover{color:var(--gelo)}
+
+/* ============ CELULAR ============ */
+@media (max-width:820px){
+  .nav .direita a.txt{display:none}
+  .tit{font-stretch:122%}
+  .abre h1{font-size:31px;font-stretch:116%}
+  .abre{gap:18px}
+  .marca{--lw:90vw}
+  .cap{grid-template-columns:1fr;gap:28px}
+  .cap .demo{order:2}
+  .dupla{grid-template-columns:1fr}
+  .plano + .plano{border-left:0;border-top:1px solid var(--fio-forte)}
+  .lista{grid-template-columns:1fr}
+  .lista li:nth-child(odd){border-right:0}
+  .lista li:nth-child(even){padding-left:0}
+  .vitrine{height:200vh}
+  .moldura{width:160%;flex:none}
+  .mk-export{display:none}
+  .marcador{font-size:11px;gap:6px}
+  .marcador span{padding:4px 9px}
+  .mk-laminas{left:36%;top:28%}
+  .mk-mesa{left:22%;top:72%}
+  .mk-export{top:4%}
+  .formato b{font-size:16px}
+}
+@media (max-width:820px) and (max-height:700px){ .abre .corpo{display:none} }
+
+/* ============ MOVIMENTO REDUZIDO ============ */
+@media (prefers-reduced-motion: reduce){
+  .lapide{height:auto}
+  .palco{position:relative;height:auto;min-height:100svh;padding-bottom:60px}
+  .marca{position:relative;top:auto;margin-top:calc(var(--nav) + 9vh)}
+  .abre{position:relative;top:auto;margin-top:7vh}
+  .legenda-fita,.rola{display:none}
+  .vitrine{height:auto}
+  .vitrine .palco2{position:relative;height:auto;padding-top:80px;padding-bottom:80px}
+  .tela,.sda .tela{animation:none!important;transform:none!important}
+  .tela::after{display:none}
+  .marcador,.sda .marcador{animation:none!important;opacity:1!important}
+  .cap::before{animation:none!important;transform:none!important}
+  .demo *{animation:none!important}
+  .mesa .ia{transform:translate(247%,-140%) scale(1.333)}
+  .mesa .l1::after{opacity:.55}
+  .emenda .p0{transform:translateX(-18%)}.emenda .p2{transform:translateX(18%)}
+  .exporta .fl{transform:translate(calc(-25% + var(--i)*12.5%),148%) scale(.875)}
+  .exporta .nome{opacity:1}
+  .pilula,.pilula svg{transition:none}
+  .plano.pro::before,.plano.pro::after{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="q" d="M106.64 139.82 135.24 124.02 108.99 88.66 78.99 102.62ZM71.13 113.76Q106.35 113.76 122.04 99.62Q137.73 85.48 137.73 56.91Q137.73 28.23 122.04 14.12Q106.35 0 71.13 0Q35.91 0 20.28 14.06Q4.64 28.12 4.64 56.91Q4.64 85.48 20.33 99.62Q36.02 113.76 71.13 113.76ZM71.13 86.97Q59.29 86.97 52.14 81.81Q45 76.66 45 56.91Q45 36.76 52.14 31.78Q59.29 26.79 71.13 26.79Q83.08 26.79 90.23 31.78Q97.37 36.76 97.37 56.91Q97.37 76.66 90.23 81.81Q83.08 86.97 71.13 86.97ZM213.87 113.22Q246.02 113.22 261.8 102.94Q277.57 92.65 277.57 68.4V1.1H237.1V64.54Q237.1 76.21 231.86 81.32Q226.62 86.43 213.87 86.43Q201.12 86.43 195.88 81.26Q190.64 76.1 190.64 64.54V1.1H150.17V68.4Q150.17 92.65 165.94 102.94Q181.71 113.22 213.87 113.22ZM281.94 112.67H323.76L331.02 89.4H372.34L379.5 112.67H421.31L379.37 0.99H323.88ZM338.89 63.69 351.59 23.26H351.88L364.58 63.69ZM433.4 112.67H507.82Q534.26 112.67 546.35 99.74Q558.44 86.81 558.44 56.8Q558.44 26.79 546.4 13.95Q534.37 1.1 507.82 1.1H433.4ZM473.82 85.88V27.89H497.36Q508.03 27.89 513.03 32.46Q518.02 37.02 518.02 56.8Q518.02 76.64 513.03 81.26Q508.03 85.88 497.36 85.88ZM571.34 112.67H611.87V73.01H651.02Q673.18 73.01 682.53 63.4Q691.88 53.79 691.88 37.66Q691.88 21.31 683.07 11.21Q674.26 1.1 653.11 1.1H571.34ZM650.65 112.67H695.16L659.43 60.15L619 61.02ZM611.87 48.55V27.89H640.24Q646.3 27.89 648.82 30.39Q651.35 32.88 651.35 38.31Q651.35 43.62 648.88 46.09Q646.4 48.55 640.24 48.55ZM768.4 113.76Q803.63 113.76 819.31 98.9Q835 84.03 835 56.91Q835 29.68 819.31 14.84Q803.63 0 768.4 0Q733.18 0 717.55 14.79Q701.92 29.57 701.92 56.91Q701.92 84.03 717.6 98.9Q733.29 113.76 768.4 113.76ZM768.4 86.97Q756.56 86.97 749.42 81.81Q742.27 76.66 742.27 56.91Q742.27 36.76 749.42 31.78Q756.56 26.79 768.4 26.79Q780.35 26.79 787.5 31.78Q794.64 36.76 794.64 56.91Q794.64 76.66 787.5 81.81Q780.35 86.97 768.4 86.97Z"/>
+    <clipPath id="lam5"><rect x="0" y="-6" width="155.7" height="151.82"/><rect x="171.08" y="-6" width="155.7" height="151.82"/><rect x="342.15" y="-6" width="155.7" height="151.82"/><rect x="513.23" y="-6" width="155.7" height="151.82"/><rect x="684.3" y="-6" width="155.7" height="151.82"/></clipPath>
+    <symbol id="seta" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="principal">
+  <a href="/" aria-label="Quadro Tec, página inicial"><svg class="logo" viewBox="-6 -6 852 151.8" role="img" aria-label="Quadro Carrossel"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg></a>
+  <div class="direita">
+    <a class="txt" href="#recursos">o que faz</a>
+    <a class="txt" href="#planos">grátis e pro</a>
+    <a class="txt" href="/">Quadro Tec</a>
+    <a class="pilula peq" href="https://quadro-carrossel-app.web.app">Criar conta grátis</a>
+  </div>
+</nav>
+
+<main id="topo">
+
+<!-- CENA 1: a palavra se fatia em lâminas -->
+<section class="lapide" aria-label="Quadro Carrossel">
+  <div class="palco">
+    <div class="marca" aria-hidden="true">
+      <div class="lam" style="--k:-2"><div class="placa"><img class="foto" src="/assets/img/barkatu-1.webp" width="576" height="720" alt="" decoding="async"><i class="veu"></i><i class="spec"></i></div><svg viewBox="0 -6 155.7 151.82"><use href="#q"/></svg></div>
+      <div class="lam" style="--k:-1"><div class="placa"><img class="foto" src="/assets/img/barkatu-2.webp" width="576" height="720" alt="" decoding="async"><i class="veu"></i><i class="spec"></i></div><svg viewBox="171.08 -6 155.7 151.82"><use href="#q"/></svg></div>
+      <div class="lam" style="--k:0"><div class="placa"><img class="foto" src="/assets/img/barkatu-3.webp" width="576" height="720" alt="" decoding="async"><i class="veu"></i><i class="spec"></i></div><svg viewBox="342.15 -6 155.7 151.82"><use href="#q"/></svg></div>
+      <div class="lam" style="--k:1"><div class="placa"><img class="foto" src="/assets/img/barkatu-4.webp" width="576" height="720" alt="" decoding="async"><i class="veu"></i><i class="spec"></i></div><svg viewBox="513.23 -6 155.7 151.82"><use href="#q"/></svg></div>
+      <div class="lam" style="--k:2"><div class="placa"><img class="foto" src="/assets/img/barkatu-5.webp" width="576" height="720" alt="" decoding="async"><i class="veu"></i><i class="spec"></i></div><svg viewBox="684.3 -6 155.7 151.82"><use href="#q"/></svg></div>
+    </div>
+
+    <div class="abre">
+      <h1 class="tit">A ferramenta pra contar histórias em carrossel.</h1>
+      <p class="corpo">Solta foto, vídeo e texto numa mesa, arrasta pra dentro das lâminas e exporta tudo fatiado, na ordem de postar.</p>
+      <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+      <p class="aviso"><svg viewBox="0 0 30 18" aria-hidden="true"><rect x=".75" y="3.75" width="7.5" height="13.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="12.75" y=".75" width="16.5" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 17.25h21" stroke="currentColor" stroke-width="1.5"/></svg>A conta você cria pelo celular. O Quadro abre no computador.</p>
+    </div>
+
+    <div class="legenda-fita" aria-hidden="true">
+      <p class="tit">Cada lâmina, uma faceta.</p>
+      <p>Juntas, viram a fita do seu carrossel.</p>
+    </div>
+    <div class="rola" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- CENA 2: a tela real se endireita -->
+<section class="vitrine" aria-labelledby="t-vitrine">
+  <div class="palco2">
+    <header>
+      <span class="olho">o editor, de verdade</span>
+      <h2 class="tit" id="t-vitrine">A mesa e as lâminas, na tela de verdade.</h2>
+    </header>
+    <div class="moldura">
+      <div class="tela">
+        <img src="/editor.webp" width="1440" height="900" alt="Tela do Quadro Carrossel: cinco lâminas de um carrossel no centro, fotos soltas na mesa logo abaixo e o painel de texto à direita.">
+      </div>
+      <div class="marcador mk-laminas" aria-hidden="true"><i></i><span>lâminas: o que vai pro post</span></div>
+      <div class="marcador mk-mesa" aria-hidden="true"><i></i><span>mesa: fica de fora</span></div>
+      <div class="marcador mk-export" aria-hidden="true"><i></i><span>exportar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPÍTULOS -->
+<section class="capitulos" id="recursos" aria-label="O que ele faz">
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">a mesa</span>
+      <h3 class="tit">O que fica fora da lâmina não sai no arquivo.</h3>
+      <p class="corpo">Joga todo o material na mesa de uma vez. Arrasta pra dentro das lâminas o que vai pro post. O resto fica ali, à mão, e não aparece no export.</p>
+    </div>
+    <div class="demo mesa" role="img" aria-label="Uma foto sai da mesa e entra na lâmina do meio, que acende.">
+      <div class="lamina l0" style="--i:0"><img src="/assets/img/barkatu-6.webp" width="480" height="600" alt="" loading="lazy" decoding="async"></div>
+      <div class="lamina l1" style="--i:1"></div>
+      <div class="lamina l2" style="--i:2"><img src="/assets/img/cacau-5.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b></b></div>
+      <img class="item ic" src="/assets/img/cacau-6.webp" width="384" height="480" alt="" loading="lazy" decoding="async">
+      <img class="item id" src="/assets/img/nozoe-6.webp" width="384" height="480" alt="" loading="lazy" decoding="async">
+      <img class="item ib" src="/assets/img/cacau-7.webp" width="384" height="480" alt="" loading="lazy" decoding="async">
+      <img class="item ia" src="/assets/img/barkatu-7.webp" width="384" height="480" alt="" loading="lazy" decoding="async">
+      <span class="rot" style="left:4.5%;bottom:5%">mesa</span>
+      <span class="rot" style="left:20%;top:7%">lâminas</span>
+    </div>
+  </article>
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">panorâmico</span>
+      <h3 class="tit">Uma foto pode atravessar a emenda.</h3>
+      <p class="corpo">Coloca a imagem por cima de duas ou três lâminas. No Instagram, quem arrasta pro lado vê a foto continuar de um slide pro outro, sem degrau.</p>
+    </div>
+    <div class="demo emenda" role="img" aria-label="Uma foto do salão de um boteco ocupa três lâminas e depois se separa em três slides que continuam um no outro.">
+      <div class="trio">
+        <div class="pedaco p0" style="--i:0"><img src="/assets/img/nozoe-pano.webp" width="1500" height="625" alt="" loading="lazy" decoding="async"></div>
+        <div class="pedaco p1" style="--i:1"><img src="/assets/img/nozoe-pano.webp" width="1500" height="625" alt="" loading="lazy" decoding="async"></div>
+        <div class="pedaco p2" style="--i:2"><img src="/assets/img/nozoe-pano.webp" width="1500" height="625" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <span class="rot" style="left:0;right:0;bottom:4%;text-align:center">3 lâminas, 1 foto</span>
+    </div>
+  </article>
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">movimento</span>
+      <h3 class="tit">Várias fotos girando num slide só.</h3>
+      <p class="corpo">A roleta de fotos troca as imagens no ritmo que você escolhe e a lâmina sai como MP4. Gif 3D e fotossequência também viram vídeo.</p>
+      <span class="selo">no Pro, em breve</span>
+    </div>
+    <div class="demo roleta" role="img" aria-label="Uma lâmina troca entre quatro fotos de cacau em sequência.">
+      <div class="caixa">
+        <img class="foto" style="--i:0" src="/assets/img/cacau-1.webp" width="576" height="720" alt="" loading="lazy" decoding="async">
+        <img class="foto" style="--i:1" src="/assets/img/cacau-2.webp" width="576" height="720" alt="" loading="lazy" decoding="async">
+        <img class="foto" style="--i:2" src="/assets/img/cacau-3.webp" width="576" height="720" alt="" loading="lazy" decoding="async">
+        <img class="foto" style="--i:3" src="/assets/img/cacau-4.webp" width="576" height="720" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="barra"></div>
+      <span class="rot">roleta de 4 fotos · sai em MP4</span>
+    </div>
+  </article>
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">exportar</span>
+      <h3 class="tit">Sai fatiado, na ordem de postar.</h3>
+      <p class="corpo">Cada lâmina vira um arquivo, PNG ou MP4, já na sequência do carrossel. É só subir no Instagram na ordem em que chegou.</p>
+    </div>
+    <div class="demo exporta" role="img" aria-label="Um carrossel de cinco lâminas é cortado nas emendas e cada lâmina vira um arquivo numerado.">
+      <span class="corte" style="--i:1"></span><span class="corte" style="--i:2"></span><span class="corte" style="--i:3"></span><span class="corte" style="--i:4"></span>
+      <img class="fl" style="--i:0" src="/assets/img/nozoe-1.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+      <img class="fl" style="--i:1" src="/assets/img/nozoe-2.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+      <img class="fl" style="--i:2" src="/assets/img/nozoe-3.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+      <img class="fl" style="--i:3" src="/assets/img/nozoe-4.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+      <img class="fl" style="--i:4" src="/assets/img/nozoe-5.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+      <span class="nome" style="--i:0">1.png</span><span class="nome" style="--i:1">2.png</span><span class="nome" style="--i:2">3.png</span><span class="nome" style="--i:3">4.png</span><span class="nome" style="--i:4">5.png</span>
+    </div>
+  </article>
+</section>
+
+<section class="resto" aria-labelledby="t-resto">
+  <h3 class="tit" id="t-resto">Os formatos do Instagram, no tamanho certo.</h3>
+  <div class="formatos">
+    <div class="formato"><div class="forma" style="--w:clamp(58px,9vw,120px);--r:1/1"><img src="/assets/img/barkatu-2.webp" width="576" height="720" alt="" loading="lazy" decoding="async"></div><b>1:1</b><span>quadrado</span></div>
+    <div class="formato"><div class="forma" style="--w:clamp(52px,8vw,106px);--r:4/5"><img src="/assets/img/nozoe-3.webp" width="480" height="600" alt="" loading="lazy" decoding="async"></div><b>4:5</b><span>retrato</span></div>
+    <div class="formato"><div class="forma" style="--w:clamp(50px,7.6vw,100px);--r:3/4"><img src="/assets/img/cacau-1.webp" width="576" height="720" alt="" loading="lazy" decoding="async"></div><b>3:4</b><span>retrato alto</span></div>
+    <div class="formato"><div class="forma" style="--w:clamp(42px,6.4vw,84px);--r:9/16"><img src="/assets/img/cacau-4.webp" width="576" height="720" alt="" loading="lazy" decoding="async"></div><b>9:16</b><span>stories</span></div>
+  </div>
+  <ul class="lista">
+    <li><strong>Recorte de fundo</strong><span>Tira o fundo da foto com um clique e deixa a pessoa ou o objeto solto na lâmina.</span></li>
+    <li><strong>Molduras e templates</strong><span>Grades de janelas prontas pra receber fotos, numa lâmina ou no carrossel inteiro.</span></li>
+    <li><strong>Roda no navegador</strong><span>Nada pra instalar. Abre no computador e começa.</span></li>
+    <li><strong>O material fica com você</strong><span>Suas fotos e vídeos ficam no seu computador.</span></li>
+  </ul>
+</section>
+
+<section class="planos" id="planos" aria-labelledby="t-planos">
+  <header>
+    <span class="olho">grátis e pro</span>
+    <h2 class="tit" id="t-planos">Começa grátis hoje. O Pro vem aí.</h2>
+  </header>
+  <div class="dupla">
+    <div class="plano gratis">
+      <div class="topo"><h3 class="tit">Grátis</h3><span class="estado">já funciona</span></div>
+      <ul>
+        <li>Carrossel de até 3 lâminas</li>
+        <li>Foto e texto</li>
+        <li>Exporta em PNG</li>
+        <li>Roda no navegador, sem instalar</li>
+      </ul>
+      <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+    </div>
+    <div class="plano pro">
+      <div class="topo"><h3 class="tit">Pro</h3><span class="estado">em breve</span></div>
+      <ul>
+        <li>Carrossel completo</li>
+        <li>Vídeo</li>
+        <li>Roleta, gif 3D e fotossequência em MP4</li>
+        <li>Stories em sequência</li>
+        <li>Por mês, sem fidelidade</li>
+      </ul>
+      <p class="nota">Cria a conta grátis e marca "novidades": você fica sabendo primeiro quando o Pro abrir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quem" aria-labelledby="t-quem">
+  <svg class="logo-grande" viewBox="-6 -6 852 151.8" aria-hidden="true"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg>
+  <h2 class="tit" id="t-quem">Feito em São Paulo, pela Quadro Tec.</h2>
+  <p class="corpo">A Quadro Tec é uma empresa de software criada em 2026 por Gabriel Cabral e Felipe Gabriel. O Quadro Carrossel é a primeira ferramenta da casa aberta pra todo mundo.</p>
+  <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+  <p class="contato"><a href="/">Conhecer a Quadro Tec</a> · Fala com a gente: <a href="mailto:contato@quadrotec.com.br">contato@quadrotec.com.br</a></p>
+</section>
+
+</main>
+
+<footer>
+  <span>QUADRO TEC LTDA · CNPJ 69.126.339/0001-35 · São Paulo, SP</span>
+  <span class="legal"><a href="https://quadro-carrossel-app.web.app/termos">termos de uso</a><a href="https://quadro-carrossel-app.web.app/privacidade">privacidade</a></span>
+</footer>
+
+<script>
+(function(){
+  var raiz = document.documentElement;
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)');
+  var temSDA = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (temSDA) raiz.classList.add('sda');
+
+  var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var suave = function(t){ return t * t * (3 - 2 * t); };
+  var mix = function(a, b, t){ return a + (b - a) * t; };
+
+  /* ---- cena 1: a palavra vira fita ---- */
+  var lapide = document.querySelector('.lapide');
+  var palco = lapide.querySelector('.palco');
+  var marca = lapide.querySelector('.marca');
+  var lams = [].slice.call(marca.querySelectorAll('.lam'));
+  var abre = lapide.querySelector('.abre');
+  var geo = {};
+
+  function medir(){
+    var vh = palco.clientHeight, vw = innerWidth;
+    var celular = vw <= 820;
+    // posição inicial: marca no alto, texto embaixo
+    var lw = marca.offsetWidth;
+    var sw = lw * 0.18536;
+    var hMarca = marca.offsetHeight;
+    var copyH = abre.offsetHeight;
+    var bloco = hMarca + (celular ? 26 : 40) + copyH;
+    var topo = Math.max(68, (vh - bloco) / 2 + (celular ? 10 : 20));
+    abre.style.top = (topo + hMarca + (celular ? 26 : 40)) + 'px';
+    marca.style.top = topo + 'px';
+    geo = {
+      vh: vh, lw: lw, sw: sw, step: lw * 0.20367,
+      dyCentro: vh / 2 - (topo + hMarca / 2) - (celular ? 0 : vh * .04),
+      leque: celular ? 0.16 : 0.62,
+      giro: celular ? 26 : 30,
+      escalaFita: celular ? 1.06 : 1,
+      passoFita: sw * (celular ? 1.1 : 1.12)
+    };
+  }
+
+  /* luz: um ângulo que atravessa a cena com a rolagem; o ponteiro inclina um pouco.
+     cada faceta só brilha quando a sua normal passa perto desse ângulo. */
+  var ponteiro = 0, ponteiroAlvo = 0;
+  var ultimoP = -1;
+  function cena1(forca){
+    var r = lapide.getBoundingClientRect();
+    var total = r.height - geo.vh;
+    var p = total > 0 ? clamp(-r.top / total) : 0;
+    if (!forca && Math.abs(p - ultimoP) < 0.0005) return;
+    ultimoP = p;
+    var a = suave(clamp((p - 0.03) / 0.36));   // abre o leque
+    var b = suave(clamp((p - 0.47) / 0.30));   // fecha em fita
+    var leque = a * (1 - b);
+    var dy = geo.dyCentro * a;
+    // ângulo da luz: entra pela direita, cruza o leque, e cruza de novo, mais devagar, a fita
+    var L = mix(48, -40, suave(clamp((p - 0.04) / 0.5))) + mix(0, 70, suave(clamp((p - 0.6) / 0.38))) + ponteiro * 9;
+    lams.forEach(function(l, i){
+      var k = i - 2;
+      var x0 = k * geo.step;
+      var xF = k * geo.step * (1 + geo.leque);
+      var xR = k * geo.passoFita * geo.escalaFita;
+      var x = mix(mix(x0, xF, a), xR, b) - x0;
+      var ry = -k * geo.giro * leque;
+      var z = (90 - Math.abs(k) * 80) * leque;
+      var ry2 = ry;
+      l.style.setProperty('--dx', x.toFixed(2) + 'px');
+      l.style.setProperty('--dy', (dy + Math.abs(k) * 10 * leque).toFixed(2) + 'px');
+      l.style.setProperty('--z', z.toFixed(2) + 'px');
+      l.style.setProperty('--ry', ry2.toFixed(2) + 'deg');
+      l.style.setProperty('--pa', clamp(a * 1.4).toFixed(3));
+      l.style.setProperty('--pb', b.toFixed(3));
+      // normal da faceta: o giro dela mais um pouco pela posição (a luz bate em ângulo diferente em cada uma)
+      var n = ry + k * 7;
+      var d = n - L;
+      var sp = Math.exp(-(d * d) / (2 * 11 * 11));
+      l.style.setProperty('--sp', (sp * (0.35 + 0.65 * a)).toFixed(3));
+      l.style.setProperty('--sx', Math.max(-34, Math.min(34, d * 1.5)).toFixed(1) + '%');
+      l.style.setProperty('--la', (d > 0 ? 200 : 160) + 'deg');
+      l.style.setProperty('--pf', b.toFixed(3));
+    });
+    abre.style.setProperty('--co', clamp(1 - a * 1.8).toFixed(3));
+    abre.style.setProperty('--cy', (-a * 40).toFixed(1) + 'px');
+    abre.style.visibility = a > 0.6 ? 'hidden' : 'visible';
+    palco.style.setProperty('--co', clamp(1 - a * 3).toFixed(3));
+    palco.style.setProperty('--lo', suave(clamp((p - 0.66) / 0.16)).toFixed(3));
+  }
+
+  /* ---- cena 2: fallback sem animation-timeline ---- */
+  var vitrine = document.querySelector('.vitrine');
+  function cena2(){
+    if (temSDA) return;
+    var r = vitrine.getBoundingClientRect(), vh = innerHeight;
+    var t = clamp((vh * 0.65 - r.top) / (vh * 0.65 + (r.height - vh) * 0.45));
+    vitrine.style.setProperty('--t', suave(t).toFixed(3));
+    vitrine.style.setProperty('--m', t > 0.98 ? 1 : 0);
+  }
+
+  /* ---- fios dos capítulos sem animation-timeline ---- */
+  var caps = [].slice.call(document.querySelectorAll('.cap'));
+
+  var pedido = false;
+  function quadro(){ pedido = false; if (!reduz.matches){ cena1(); cena2(); } }
+  function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(quadro); } }
+
+  function iniciar(){
+    medir(); ultimoP = -1;
+    if (reduz.matches){
+      lams.forEach(function(l){ ['--dx','--dy','--z','--ry','--pa','--pb'].forEach(function(n){ l.style.removeProperty(n); }); });
+      abre.style.removeProperty('top'); marca.style.removeProperty('top');
+      vitrine.style.setProperty('--t', 1);
+      return;
+    }
+    quadro();
+  }
+  // ponteiro inclina a luz, com inércia (só mouse; no toque a rolagem já basta)
+  var seguindo = false;
+  function segue(){
+    ponteiro += (ponteiroAlvo - ponteiro) * 0.08;
+    if (!reduz.matches) cena1(true);
+    if (Math.abs(ponteiroAlvo - ponteiro) > 0.002) requestAnimationFrame(segue); else seguindo = false;
+  }
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+    addEventListener('pointermove', function(e){
+      ponteiroAlvo = (e.clientX / innerWidth) * 2 - 1;
+      if (!seguindo && lapide.getBoundingClientRect().bottom > 0){ seguindo = true; requestAnimationFrame(segue); }
+    }, {passive:true});
+  }
+  var pro = document.querySelector('.plano.pro');
+  if (pro && matchMedia('(hover:hover) and (pointer:fine)').matches && !reduz.matches){
+    pro.addEventListener('pointermove', function(e){
+      var r = pro.getBoundingClientRect();
+      pro.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    });
+    pro.addEventListener('pointerleave', function(){ pro.style.setProperty('--px', 0); });
+  }
+  addEventListener('scroll', pedir, {passive:true});
+  addEventListener('resize', function(){ iniciar(); });
+  if (reduz.addEventListener) reduz.addEventListener('change', iniciar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(iniciar);
+  iniciar();
+
+  /* ---- demos só tocam quando aparecem ---- */
+  var demos = [].slice.call(document.querySelectorAll('.demo'));
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('ativo', e.isIntersecting); });
+    }, {threshold:0.25});
+    demos.forEach(function(d){ io.observe(d); });
+    if (!temSDA && !reduz.matches){
+      caps.forEach(function(c){ c.style.setProperty('--f', 0); c.style.transition = 'none'; });
+      var io2 = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.isIntersecting){ e.target.style.transition = ''; e.target.classList.add('visto'); e.target.style.setProperty('--f', 1); io2.unobserve(e.target); }
+        });
+      }, {threshold:0.2});
+      caps.forEach(function(c){ io2.observe(c); });
+    }
+  } else {
+    demos.forEach(function(d){ d.classList.add('ativo'); });
+  }
+})();
+</script>
+</body>
+</html>
