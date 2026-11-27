@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Retoque · você marca, ele limpa e devolve em camadas</title>
-<meta name="description" content="Retoque da foto final de produto, joia e comida. Você marca na foto o que limpar, ele trata e devolve um PSD em camadas, com cada correção separada. Em desenvolvimento.">
+<title>Retoque · você marca o tratamento, o Photoshop ou o Gemini faz o resto</title>
+<meta name="description" content="Retoque é um aplicativo pra marcar o tratamento na foto final de produto, joia e comida. Você marca o que quer, o Photoshop ou o Gemini faz o resto, e volta um PSD em camadas. Em desenvolvimento.">
 <link rel="canonical" href="https://quadrotec.com.br/retoque/">
 <meta name="theme-color" content="#07110b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Quadro Tec">
 <meta property="og:url" content="https://quadrotec.com.br/retoque/">
-<meta property="og:title" content="Retoque · você marca, ele limpa, volta em camadas">
-<meta property="og:description" content="Retoque da foto final de produto, joia e comida, devolvido num PSD em camadas. Um aplicativo da Quadro Tec, em desenvolvimento.">
+<meta property="og:title" content="Retoque · você marca, o Photoshop ou o Gemini faz o resto">
+<meta property="og:description" content="Um aplicativo pra marcar o tratamento na própria foto. A execução fica com o Photoshop ou com o Gemini. Da Quadro Tec, em desenvolvimento.">
 <meta property="og:image" content="https://quadrotec.com.br/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .abre{position:absolute;left:0;right:0;top:44%;padding:0 var(--gutter);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;opacity:var(--co,1);transform:translateY(var(--cy,0px));will-change:opacity,transform}
 .abre .linha-olho{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
-.abre h1{font-size:clamp(32px,4.6vw,66px);max-width:14em}
+.abre h1{font-size:clamp(32px,4.4vw,64px);max-width:17em}
 .abre .corpo{font-size:clamp(16px,1.35vw,19px);text-align:center;max-width:31em}
 
 /* a pilha: quatro camadas de um PSD de verdade, empilhadas no mesmo lugar */
@@ -139,27 +139,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .compara input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .compara:focus-within{box-shadow:0 0 0 2px var(--brilho),0 40px 90px -40px rgba(0,0,0,.8)}
 
-/* ============ O PEDIDO, NA PRÓPRIA FOTO ============ */
-.pedido{padding:clamp(70px,12vh,140px) var(--gutter);max-width:1320px;margin:0 auto;border-top:1px solid var(--fio);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center}
-.pedido .texto{display:flex;flex-direction:column;gap:18px}
-.pedido h2{font-size:clamp(28px,3.4vw,50px);max-width:12em}
-.notas{list-style:none;border-top:1px solid var(--fio);margin-top:8px}
-.notas li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--fio);font-size:15px;color:var(--gelo)}
-.notas b{font-size:12px;font-weight:650;color:var(--luz);letter-spacing:.02em}
-.notas li.fica{color:var(--nevoa)}
-.notas li.fica b{color:var(--nevoa)}
-.notas small{font-size:13px;color:var(--nevoa)}
-.foto-marcada{position:relative;width:100%;max-width:520px;justify-self:end;aspect-ratio:2/3;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -40px rgba(0,0,0,.8)}
-.foto-marcada img{width:100%;height:100%;object-fit:cover}
-.foto-marcada svg{position:absolute;inset:0;width:100%;height:100%}
-.foto-marcada ellipse{fill:none;stroke:var(--luz);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.45,0,.2,1)}
-.foto-marcada ellipse.fica{stroke:#e6efea;stroke-opacity:.85;stroke-width:1.3;stroke-dasharray:.03 .025;stroke-dashoffset:0;opacity:0;transition:opacity 1s ease .9s}
-.foto-marcada.visto ellipse{stroke-dashoffset:0}
-.foto-marcada.visto ellipse.fica{opacity:1}
-.foto-marcada .tag{position:absolute;transform:translate(-50%,-100%);margin-top:-6px;font-size:11px;font-weight:650;letter-spacing:.02em;padding:3px 7px;border-radius:999px;background:var(--luz);color:#0b1a0f;opacity:0;transition:opacity .6s ease 1s}
-.foto-marcada .tag.fica{background:rgba(7,17,11,.82);color:var(--gelo);box-shadow:inset 0 0 0 1px var(--fio-forte)}
-.foto-marcada.visto .tag{opacity:1}
-.foto-marcada .tag.l1{transform:translate(0,-50%);margin:0 0 0 6px}
+/* ============ O APLICATIVO, A TELA DE VERDADE ============ */
+.app{padding:clamp(70px,12vh,140px) var(--gutter) clamp(40px,8vh,90px);max-width:1320px;margin:0 auto}
+.app > header{display:flex;flex-direction:column;gap:14px;max-width:46em;margin-bottom:clamp(28px,5vh,52px)}
+.app h2{font-size:clamp(30px,4.4vw,62px);max-width:13em}
+.janela{perspective:1800px}
+.janela .quadro{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte),0 50px 110px -40px rgba(0,0,0,.85);transform-origin:50% 100%;transform:rotateX(calc((1 - var(--t,1))*22deg)) scale(calc(.92 + .08*var(--t,1)))}
+.janela img{width:100%;height:auto}
+.legenda{margin-top:14px;font-size:14px;color:var(--nevoa);max-width:40em}
+.detalhes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(40px,7vh,72px);align-items:start}
+.detalhe .recorte{border-radius:8px;overflow:hidden;background:#e9e9e7;box-shadow:0 0 0 1px var(--fio-forte),0 30px 70px -40px rgba(0,0,0,.8)}
+.detalhe .recorte img{width:100%;height:auto}
+.detalhe .recorte.alto{max-height:min(560px,70vh)}
+.detalhe .recorte.alto img{object-fit:cover;object-position:top}
+.detalhe h3{margin-top:18px;font-size:clamp(20px,1.8vw,26px)}
+.detalhe p{margin-top:8px;font-size:15px;color:var(--nevoa);max-width:30em}
+@supports (animation-timeline: view()){
+  .sda .janela .quadro{animation:endireita linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+}
+@keyframes endireita{from{transform:rotateX(22deg) scale(.92)}to{transform:none}}
 
 /* ============ O QUE VOLTA · PAINEL DE CAMADAS ============ */
 .volta{padding:clamp(70px,12vh,140px) var(--gutter);max-width:1320px;margin:0 auto;border-top:1px solid var(--fio)}
@@ -230,9 +228,8 @@ footer a:hover{color:var(--gelo)}
   .pilha{--cw:min(44vw,calc((100svh - 300px)*.8))}
   .cam .nome{font-size:11px;padding:4px 8px;top:calc(100% + 10px)}
   .cam:nth-child(even) .nome{top:auto;bottom:calc(100% + 10px)}
-  .caso,.pedido,.mesa-psd{grid-template-columns:1fr;gap:28px}
-  .compara,.foto-marcada,.previa{justify-self:stretch;max-width:none}
-  .foto-marcada{order:2}
+  .caso,.mesa-psd,.detalhes{grid-template-columns:1fr;gap:28px}
+  .compara,.previa{justify-self:stretch;max-width:none}
   .volta .fatos{grid-template-columns:1fr}
   .volta .fatos li + li{padding-left:0;border-left:0;border-top:1px solid var(--fio)}
   .estado .chamada .pilula{width:100%;justify-content:center;text-align:center;line-height:1.2;height:auto;min-height:52px;padding:14px 22px}
@@ -249,10 +246,8 @@ footer a:hover{color:var(--gelo)}
   .rola{display:none}
   .legenda-fim{position:relative;bottom:auto;opacity:1;transform:none}
   .caso::before{animation:none!important;transform:none!important;transition:none}
-  .foto-marcada ellipse,.foto-marcada .tag{transition:none}
-  .foto-marcada ellipse{stroke-dashoffset:0}
-  .foto-marcada ellipse.fica,.foto-marcada .tag{opacity:1}
   .previa img{transition:none}
+  .janela .quadro,.sda .janela .quadro{animation:none!important;transform:none!important}
   .pilula,.pilula svg,.estado .bloco::before,.estado .bloco::after{transition:none}
 }
 </style>
@@ -272,6 +267,7 @@ footer a:hover{color:var(--gelo)}
 <nav class="nav" aria-label="principal">
   <a href="/" aria-label="Quadro Tec, página inicial"><svg class="logo" viewBox="-6 -6 852 151.8" role="img" aria-label="Quadro Tec"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg></a>
   <div class="direita">
+    <a class="txt" href="#app">o aplicativo</a>
     <a class="txt" href="#provas">antes e depois</a>
     <a class="txt" href="#volta">o que volta</a>
     <a class="txt" href="/">Quadro Tec</a>
@@ -294,8 +290,8 @@ footer a:hover{color:var(--gelo)}
 
     <div class="abre">
       <div class="linha-olho"><span class="olho">Retoque · produto, joia e comida</span><span class="selo">em desenvolvimento</span></div>
-      <h1 class="tit">Você marca. Ele limpa. Volta em camadas.</h1>
-      <p class="corpo">Na foto final, você aponta a sujeira, a mancha, o risco e o reflexo. O Retoque trata e devolve um PSD com cada correção numa camada separada.</p>
+      <h1 class="tit">Você marca. O Photoshop ou o Gemini faz o resto.</h1>
+      <p class="corpo">O Retoque é um aplicativo pra marcar o tratamento na própria foto final: a sujeira, a mancha, o risco, o reflexo. Quem executa é o Photoshop ou o Gemini, e volta um PSD com cada correção numa camada.</p>
     </div>
 
     <div class="pilha" role="img" aria-label="Uma foto de um card de receita se abre nas quatro camadas do PSD: base, limpeza, sumac sombra e sumac cor. Depois as camadas se juntam de novo na foto pronta.">
@@ -306,10 +302,35 @@ footer a:hover{color:var(--gelo)}
     </div>
 
     <div class="legenda-fim" aria-hidden="true">
-      <p class="tit">Quatro camadas. Uma foto pronta.</p>
-      <p>Cada correção fica na sua, pra você ligar, desligar ou refazer.</p>
+      <p class="tit">Cada marca vira uma camada.</p>
+      <p>No fim, tudo volta num PSD que você ainda pode mexer.</p>
     </div>
     <div class="rola" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- O APLICATIVO: a tela real de marcação -->
+<section class="app" id="app" aria-labelledby="t-app">
+  <header>
+    <span class="olho">o aplicativo, de verdade</span>
+    <h2 class="tit" id="t-app">Você marca na foto. Cada marca diz quem faz.</h2>
+    <p class="corpo">Abre a foto final, contorna o que quer tratar e escreve uma nota curta. Pra cada marca você escolhe o motor: Photoshop, Gemini ou código. Depois é um botão só.</p>
+  </header>
+  <figure class="janela">
+    <div class="quadro"><img src="/assets/retoque/tela-marcacao.webp" width="1800" height="1091" alt="Tela do Retoque: uma foto do Lumio com licoreira, copo e doces, cinco marcas numeradas na foto e, à direita, a lista de marcas com o motor escolhido em cada uma e o botão tratar 5 marcas." loading="lazy" decoding="async"></div>
+    <figcaption class="legenda">A tela do Retoque com uma foto feita pro Lumio, do Copacabana Palace, e cinco marcas.</figcaption>
+  </figure>
+  <div class="detalhes">
+    <figure class="detalhe">
+      <div class="recorte alto"><img src="/assets/retoque/tela-marcas.webp" width="690" height="1716" alt="Coluna de marcas do Retoque: botões retângulo e contorno, cinco marcas com nota e motor, e a conta antes de tratar." loading="lazy" decoding="async"></div>
+      <h3 class="tit">Marcar</h3>
+      <p>Retângulo ou contorno à mão. Cada marca ganha um número e uma nota, como "gota na borda do copo".</p>
+    </figure>
+    <figure class="detalhe">
+      <div class="recorte"><img src="/assets/retoque/tela-motor.webp" width="664" height="540" alt="Marca aberta no Retoque com a escolha do motor: photoshop, google ou código, e os modos preencher e generativo." loading="lazy" decoding="async"></div>
+      <h3 class="tit">Escolher quem faz</h3>
+      <p>Photoshop, Google com o Gemini, ou código. O Retoque mostra o custo de cada um antes de tratar.</p>
+    </figure>
   </div>
 </section>
 
@@ -318,7 +339,7 @@ footer a:hover{color:var(--gelo)}
   <header>
     <span class="olho">antes e depois</span>
     <h2 class="tit" id="t-provas">Três trabalhos de verdade, três clientes.</h2>
-    <p class="corpo">Fotos finais que passaram pelo Retoque. Arraste a linha pra ver o que mudou.</p>
+    <p class="corpo">Fotos finais marcadas no Retoque e tratadas a partir dessas marcas. Arraste a linha pra ver o que mudou.</p>
   </header>
 
   <article class="caso">
@@ -366,37 +387,6 @@ footer a:hover{color:var(--gelo)}
       <input type="range" min="0" max="100" value="50" aria-label="Posição da linha entre antes e depois">
     </div>
   </article>
-</section>
-
-<!-- O PEDIDO: marcado na própria foto -->
-<section class="pedido" aria-labelledby="t-pedido">
-  <div class="texto">
-    <span class="olho">o pedido</span>
-    <h2 class="tit" id="t-pedido">O pedido é feito na própria foto.</h2>
-    <p class="corpo">Você circula o que sai e escreve uma nota curta. O que é comida ou faz parte da peça, você marca pra ficar. Este é o pedido real de uma foto do Lumio.</p>
-    <ol class="notas">
-      <li><b>L1</b><span>farelos vermelhos no pano</span></li>
-      <li><b>L2</b><span>pontinho verde no pano</span></li>
-      <li><b>L3</b><span>pontinho vermelho no pano</span></li>
-      <li class="fica"><b>D3</b><span>farelo dourado numa semente <small>· fica, é ingrediente</small></span></li>
-      <li class="fica"><b>D4</b><span>ponta marrom numa florzinha <small>· fica, é comida</small></span></li>
-    </ol>
-  </div>
-  <figure class="foto-marcada">
-    <img src="/assets/retoque/lumio-marcas.webp" width="1200" height="1800" alt="Foto de cima de um pote de sobremesa sobre um pano claro, com três círculos verdes nos farelos do pano e dois círculos tracejados em detalhes da comida que devem ficar." loading="lazy" decoding="async">
-    <svg viewBox="0 0 6336 9504" preserveAspectRatio="none" aria-hidden="true">
-      <ellipse pathLength="1" cx="260" cy="2626" rx="420" ry="360"/>
-      <ellipse pathLength="1" cx="2687" cy="8731" rx="230" ry="230"/>
-      <ellipse pathLength="1" cx="986" cy="8561" rx="200" ry="200"/>
-      <ellipse class="fica" pathLength="1" cx="2612" cy="4231" rx="190" ry="190"/>
-      <ellipse class="fica" pathLength="1" cx="3227" cy="5601" rx="220" ry="220"/>
-    </svg>
-    <span class="tag l1" style="left:10.8%;top:27.6%">L1</span>
-    <span class="tag" style="left:42.4%;top:89.4%">L2</span>
-    <span class="tag" style="left:15.6%;top:88%">L3</span>
-    <span class="tag fica" style="left:41.2%;top:42.5%">D3</span>
-    <span class="tag fica" style="left:50.9%;top:56.6%">D4</span>
-  </figure>
 </section>
 
 <!-- O QUE VOLTA: o painel de camadas -->
@@ -638,23 +628,17 @@ footer a:hover{color:var(--gelo)}
     bloco.addEventListener('pointerleave', function(){ bloco.style.setProperty('--px', 0); });
   }
 
-  /* ---- marcas se desenham quando a foto aparece (uma vez só) ---- */
-  var marcada = document.querySelector('.foto-marcada');
+  /* ---- fios dos casos e a janela do app, sem animation-timeline ---- */
   var casos = [].slice.call(document.querySelectorAll('.caso'));
-  if ('IntersectionObserver' in window && !reduz.matches){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); } });
-    }, {threshold:0.45});
-    io.observe(marcada);
-    if (!temSDA){
-      casos.forEach(function(c){ c.style.setProperty('--f', 0); });
-      var io2 = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if (e.isIntersecting){ e.target.style.setProperty('--f', 1); io2.unobserve(e.target); } });
-      }, {threshold:0.2});
-      casos.forEach(function(c){ io2.observe(c); });
-    }
-  } else {
-    marcada.classList.add('visto');
+  var janela = document.querySelector('.janela');
+  if (!temSDA && !reduz.matches && 'IntersectionObserver' in window){
+    casos.forEach(function(c){ c.style.setProperty('--f', 0); });
+    janela.style.setProperty('--t', 0);
+    janela.querySelector('.quadro').style.transition = 'transform 1.2s cubic-bezier(.2,.7,.2,1)';
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.style.setProperty(e.target === janela ? '--t' : '--f', 1); io2.unobserve(e.target); } });
+    }, {threshold:0.2});
+    casos.concat([janela]).forEach(function(c){ io2.observe(c); });
   }
 })();
 </script>

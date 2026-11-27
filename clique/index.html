@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clique · a câmera no computador, a sequência clica sozinha</title>
-<meta name="description" content="App de Mac que controla a câmera pelo cabo. Mostra a imagem ao vivo na tela grande, programa a sequência de foco e dispara foto por foto, sem encostar na câmera. Em desenvolvimento.">
+<title>Clique · clique remoto, sem encostar na câmera</title>
+<meta name="description" content="Clique remoto pelo Mac. A câmera fica conectada pelo cabo e você clica de longe, sem encostar nela. Vê a foto na tela grande, ajusta a exposição e programa sequências. Em desenvolvimento.">
 <link rel="canonical" href="https://quadrotec.com.br/clique/">
 <meta name="theme-color" content="#07110b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Quadro Tec">
 <meta property="og:url" content="https://quadrotec.com.br/clique/">
-<meta property="og:title" content="Clique · a câmera no computador">
-<meta property="og:description" content="A imagem da câmera na tela grande. Você programa a sequência e ela clica sozinha, foto por foto.">
+<meta property="og:title" content="Clique · clique remoto pelo Mac">
+<meta property="og:description" content="Sua câmera fica conectada pra você clicar de longe, sem encostar nela.">
 <meta property="og:image" content="https://quadrotec.com.br/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -107,6 +107,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .abre .corpo{font-size:clamp(16px,1.2vw,18px)}
 .rola{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--fio-forte),transparent);opacity:var(--ro,1)}
 
+/* ============ CENA 1.5 · A TELA DE VERDADE ============ */
+.tela-real{padding:clamp(70px,13vh,150px) var(--gutter) clamp(40px,8vh,90px);max-width:1320px;margin:0 auto;border-top:1px solid var(--fio)}
+.tela-real header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(28px,5vh,48px)}
+.tela-real h2{font-size:clamp(28px,3.8vw,56px);max-width:15em}
+.tela-real .inteira{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -30px rgba(0,0,0,.8)}
+.tela-real .inteira img{width:100%;height:auto}
+.tela-real .inteira::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(236,244,230,.16)}
+.tela-real .rolavel{margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter);overflow-x:auto;scrollbar-width:thin}
+.tela-real .nota{margin-top:12px;font-size:13px;color:var(--nevoa)}
+.recortes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(14px,2vw,28px);margin-top:clamp(36px,6vh,60px);align-items:start}
+.recortes figure{display:flex;flex-direction:column;gap:12px}
+.recortes .rec{border-radius:8px;overflow:hidden;background:#141414;box-shadow:0 0 0 1px var(--fio-forte)}
+.recortes img{width:100%;height:auto}
+.recortes figcaption{font-size:15px;color:var(--nevoa);text-wrap:pretty}
+.recortes figcaption b{display:block;color:var(--gelo);font-weight:650;margin-bottom:2px}
+
 /* ============ CENA 2 · A PROVA ============ */
 .prova{padding:clamp(70px,13vh,150px) 0 clamp(60px,10vh,120px);border-top:1px solid var(--fio)}
 .prova header{padding:0 var(--gutter);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
@@ -153,40 +169,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .faz h2{font-size:clamp(28px,3.8vw,56px);max-width:14em}
 
 /* desenho da tela: a câmera, a régua de foco e o painel */
-.janela{position:relative;border-radius:12px;overflow:hidden;background:#0b1510;box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -30px rgba(0,0,0,.8);font-size:12px}
-.janela .barra{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid var(--fio);color:var(--nevoa)}
-.janela .barra i{width:10px;height:10px;border-radius:50%;background:rgba(196,224,209,.18)}
-.janela .barra span{margin-left:10px;font-weight:600}
-.janela .miolo{display:grid;grid-template-columns:minmax(0,1fr) 46px 210px;gap:0}
-.area{position:relative;transition:box-shadow .5s,opacity .5s}
-.janela[data-foco] .area{opacity:.45}
-.janela[data-foco="1"] .a1,.janela[data-foco="2"] .a2,.janela[data-foco="3"] .a3{opacity:1;box-shadow:inset 0 0 0 1px rgba(214,232,162,.55)}
-.vivo{aspect-ratio:3/2;overflow:hidden}
-.vivo img{width:100%;height:100%;object-fit:cover}
-.vivo .grade{position:absolute;inset:0;background:
-  linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(236,244,230,.28) calc(33.33% - .5px) calc(33.33% + .5px),transparent calc(33.33% + .5px) calc(66.66% - .5px),rgba(236,244,230,.28) calc(66.66% - .5px) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
-  linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(236,244,230,.28) calc(33.33% - .5px) calc(33.33% + .5px),transparent calc(33.33% + .5px) calc(66.66% - .5px),rgba(236,244,230,.28) calc(66.66% - .5px) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
-.vivo .tag{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;background:rgba(7,17,11,.8);font-weight:600}
-.vivo .tag i{width:7px;height:7px;border-radius:50%;background:var(--luz)}
-.vivo .histo{position:absolute;right:12px;bottom:12px;width:min(28%,150px);height:40px;border-radius:4px;background:rgba(7,17,11,.75);padding:6px}
-.vivo .histo svg{width:100%;height:100%}
-.regua{border-left:1px solid var(--fio);border-right:1px solid var(--fio);background:
-  repeating-linear-gradient(180deg,rgba(196,224,209,.18) 0 1px,transparent 1px 12px) 50% 0/14px 100% no-repeat}
-.regua .faixa{position:absolute;left:50%;width:4px;transform:translateX(-50%);top:24%;bottom:22%;background:var(--luz);border-radius:2px;opacity:.75}
-.regua b{position:absolute;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--abismo);box-shadow:inset 0 0 0 1.5px var(--brilho);font:760 11px/1 var(--tit);color:var(--brilho)}
-.regua .pb{top:24%}.regua .pa{top:78%}
-.painel{padding:14px;display:flex;flex-direction:column;gap:2px}
-.painel .lin{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--fio);color:var(--nevoa)}
-.painel .lin span:last-child{color:var(--gelo);font-weight:600}
-.painel .tit-p{font-size:11px;font-weight:600;color:var(--luz);margin:12px 0 2px}
-.painel .disparo{margin-top:14px;padding:12px 10px 10px;border-radius:8px;display:flex;flex-direction:column;gap:9px}
-.painel .bot{height:36px;border-radius:999px;background:var(--luz);color:#0b1a0f;font-weight:650;display:grid;place-items:center}
-.painel .and{display:flex;justify-content:space-between;color:var(--nevoa)}
-.painel .and .num{color:var(--gelo)}
-.painel .bar{height:3px;background:var(--fio);border-radius:2px;overflow:hidden}
-.painel .bar i{display:block;height:100%;width:70%;background:var(--luz)}
-.janela-nota{margin-top:12px;font-size:13px;color:var(--nevoa)}
-
 .tres{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,6vh,60px);border-top:1px solid var(--fio)}
 .tres li{padding:26px 26px 8px 0;display:flex;flex-direction:column;gap:12px;position:relative}
 .tres li + li{padding-left:26px;border-left:1px solid var(--fio)}
@@ -235,10 +217,9 @@ footer a:hover{color:var(--gelo)}
   .placa .nq{font-size:8px}
   .abre{left:var(--gutter);right:var(--gutter);width:auto;top:var(--copy-top,52%);transform:none;gap:18px}
   .abre h1{font-size:31px;font-stretch:116%}
-  .janela .miolo{grid-template-columns:minmax(0,1fr) 34px}
-  .painel{grid-column:1 / -1;border-top:1px solid var(--fio);display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
-  .painel .tit-p{grid-column:1 / -1}
-  .painel .disparo{grid-column:1 / -1}
+  .tela-real .rolavel .inteira{width:720px}
+  .recortes{grid-template-columns:1fr 1fr}
+  .recortes figure:first-child{grid-column:1 / -1}
   .tres{grid-template-columns:1fr}
   .tres li,.tres li + li{padding:22px 0 18px;border-left:0}
   .tres li + li{border-top:1px solid var(--fio)}
@@ -258,7 +239,7 @@ footer a:hover{color:var(--gelo)}
   .abre{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:560px}
   .rola{display:none}
   .placa .foto{transform:none}
-  .junta i,.tres li::before,.area,.pilula,.pilula svg,.q,.q::after{transition:none}
+  .junta i,.tres li::before,.pilula,.pilula svg,.q,.q::after{transition:none}
 }
 </style>
 </head>
@@ -274,6 +255,7 @@ footer a:hover{color:var(--gelo)}
 <nav class="nav" aria-label="principal">
   <a href="/" aria-label="Quadro Tec, página inicial"><svg class="logo" viewBox="-6 -6 852 151.8" role="img" aria-label="Quadro Tec"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg></a>
   <div class="direita">
+    <a class="txt" href="#tela">a tela</a>
     <a class="txt" href="#faz">o que faz</a>
     <a class="txt" href="/pilha/">Pilha</a>
     <a class="txt" href="/">Quadro Tec</a>
@@ -297,11 +279,40 @@ footer a:hover{color:var(--gelo)}
 
     <div class="abre">
       <span class="olho">Clique · app de Mac</span>
-      <h1 class="tit">A câmera no computador. A sequência clica sozinha.</h1>
-      <p class="corpo">Liga a câmera no Mac pelo cabo, enquadra na tela grande, marca o foco mais perto e o mais longe. O Clique dispara o resto, foto por foto.</p>
+      <h1 class="tit">Clique remoto. A câmera conectada, você clica de longe.</h1>
+      <p class="corpo">Liga a câmera no Mac pelo cabo e clica sem encostar nela. A foto aparece na tela grande, a exposição se ajusta dali e, quando precisa, uma sequência clica sozinha.</p>
       <span class="selo">em desenvolvimento</span>
     </div>
     <div class="rola" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- CENA 1.5: a tela de verdade -->
+<section class="tela-real" id="tela" aria-labelledby="t-tela">
+  <header>
+    <span class="olho">a tela de verdade</span>
+    <h2 class="tit" id="t-tela">A câmera inteira na tela do Mac.</h2>
+    <p class="corpo">A foto grande no meio, a régua de foco ao lado, os ajustes da câmera à direita e o botão de clicar embaixo.</p>
+  </header>
+  <div class="rolavel">
+    <div class="inteira">
+      <img src="/assets/clique/tela.webp" width="2000" height="1218" alt="Tela do Clique com a câmera conectada: no centro, a foto do chef abrindo a porta de vidro; à direita, abertura f/4.5, velocidade 1/30 e ISO 800; ao lado da foto, a régua de foco; embaixo, o botão redondo de clicar." loading="lazy" decoding="async">
+    </div>
+  </div>
+  <p class="nota">A tela do Clique hoje, com uma foto do ensaio do chef.</p>
+  <div class="recortes">
+    <figure>
+      <div class="rec"><img src="/assets/clique/tela-clique.webp" width="760" height="264" alt="O botão redondo de clicar, com as opções uma foto e bracket." loading="lazy" decoding="async"></div>
+      <figcaption><b>O clique sai daqui.</b>Uma foto por clique, direto pro Lightroom.</figcaption>
+    </figure>
+    <figure>
+      <div class="rec"><img src="/assets/clique/tela-ajustes.webp" width="648" height="523" alt="Painel de exposição com abertura, velocidade e ISO em réguas." loading="lazy" decoding="async"></div>
+      <figcaption><b>Ajustes da câmera.</b>Abertura, velocidade e ISO, sem tocar nela.</figcaption>
+    </figure>
+    <figure>
+      <div class="rec"><img src="/assets/clique/tela-sequencia.webp" width="648" height="750" alt="Painel Stack A para B, com os pontos de foco A e B, receitas e margem." loading="lazy" decoding="async"></div>
+      <figcaption><b>Sequência de foco.</b>Marca A e B e o Clique faz o resto.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -310,7 +321,7 @@ footer a:hover{color:var(--gelo)}
   <header>
     <span class="olho">uma sequência de verdade</span>
     <h2 class="tit" id="t-prova">Dez quadros seguidos, em três segundos e meio.</h2>
-    <p class="corpo">O chef Nello Cassese abre a porta do Lumio, no Copacabana Palace. Arrasta a fita pro lado e escolhe o quadro.</p>
+    <p class="corpo">O chef Nello Cassese abre a porta do Lumio, no Copacabana Palace, com a câmera conectada no Mac. Arrasta a fita pro lado e escolhe o quadro.</p>
   </header>
 
   <div class="fita-wrap">
@@ -356,52 +367,26 @@ footer a:hover{color:var(--gelo)}
 <section class="faz" id="faz" aria-labelledby="t-faz">
   <header>
     <span class="olho">o que ele faz</span>
-    <h2 class="tit" id="t-faz">Você enquadra. Ele cuida dos cliques.</h2>
+    <h2 class="tit" id="t-faz">Conecta, clica de longe e, se quiser, programa.</h2>
   </header>
 
-  <div class="janela" id="janela" role="img" aria-label="Desenho da tela do Clique: a imagem da câmera ao vivo com grade, a régua de foco com os pontos A e B ao lado, e o painel com a exposição, o número de fotos e o botão de disparar.">
-    <div class="barra"><i></i><i></i><i></i><span>Clique</span></div>
-    <div class="miolo">
-      <div class="area a1 vivo">
-        <img src="/assets/clique/rajada-03.webp" width="1800" height="1200" alt="" loading="lazy" decoding="async">
-        <div class="grade"></div>
-        <span class="tag"><i></i>ao vivo</span>
-        <div class="histo"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 30 L0 26 L8 22 L16 14 L24 18 L32 9 L40 12 L48 6 L56 11 L64 8 L72 15 L80 19 L88 24 L100 28 L100 30Z" fill="rgba(214,232,162,.55)"/></svg></div>
-      </div>
-      <div class="area a2 regua"><i class="faixa"></i><b class="pb">B</b><b class="pa">A</b></div>
-      <div class="painel">
-        <div class="tit-p">câmera</div>
-        <div class="area a1 lin"><span>Abertura</span><span>f/2.8</span></div>
-        <div class="area a1 lin"><span>Velocidade</span><span>1/160</span></div>
-        <div class="area a1 lin"><span>ISO</span><span>1250</span></div>
-        <div class="tit-p">sequência</div>
-        <div class="area a2 lin"><span>Foco</span><span>A → B</span></div>
-        <div class="area a2 lin"><span>Fotos</span><span>21</span></div>
-        <div class="area a3 disparo">
-          <span class="bot">Disparar</span>
-          <span class="and"><span>clicando</span><span class="num">15 / 21</span></span>
-          <span class="bar"><i></i></span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="janela-nota">A tela do Clique, simplificada.</p>
+
 
   <ol class="tres" id="tres">
-    <li data-foco="1">
+    <li>
       <span class="num">01</span>
-      <h3 class="tit">A câmera na tela grande.</h3>
-      <p>A imagem da câmera aparece ao vivo no Mac, com grade, lupa de 100% e histograma. Abertura, velocidade, ISO e cor se ajustam dali.</p>
+      <h3 class="tit">Conecta a câmera.</h3>
+      <p>Um cabo entre a câmera e o Mac. A imagem aparece ao vivo na tela grande, com grade, lupa de 100% e histograma.</p>
     </li>
-    <li data-foco="2">
+    <li>
       <span class="num">02</span>
-      <h3 class="tit">Programa a sequência.</h3>
-      <p>Marca o foco mais perto e o mais longe na régua ao lado da foto. O Clique calcula quantas fotos cabem entre um ponto e outro.</p>
+      <h3 class="tit">Clica de longe.</h3>
+      <p>Abertura, velocidade, ISO e cor se ajustam pelo Mac. O clique sai dali, sem encostar na câmera nem tremer o tripé. As fotos caem direto na pasta do trabalho.</p>
     </li>
-    <li data-foco="3">
+    <li>
       <span class="num">03</span>
-      <h3 class="tit">Clica sem encostar na câmera.</h3>
-      <p>Ele dispara foto por foto e confere se cada uma chegou. Se o cabo soltar, reconecta e segue de onde parou. As fotos caem direto na pasta do trabalho.</p>
+      <h3 class="tit">E também programa sequência.</h3>
+      <p>Marca o foco mais perto e o mais longe e o Clique dispara a sequência sozinho, foto por foto. Se o cabo soltar, reconecta e segue de onde parou.</p>
     </li>
   </ol>
 </section>
@@ -600,29 +585,17 @@ footer a:hover{color:var(--gelo)}
   addEventListener('resize', function(){ centraliza(atual, false); });
 
   /* ---- cena 3 e 4: acendem quando aparecem ---- */
-  var janela = document.getElementById('janela');
-  var itens = [].slice.call(document.querySelectorAll('#tres li'));
   var junta = document.getElementById('junta');
-  function foca(li){
-    itens.forEach(function(x){ x.classList.toggle('aceso', x === li); });
-    if (li) janela.setAttribute('data-foco', li.dataset.foco); else janela.removeAttribute('data-foco');
-  }
-  itens.forEach(function(li){
-    li.addEventListener('mouseenter', function(){ foca(li); });
-  });
-  document.getElementById('tres').addEventListener('mouseleave', function(){ foca(null); });
+
+  /* no celular a tela larga rola de lado: começa centrada na foto */
+  var rolavel = document.querySelector('#tela .rolavel');
+  function centraTela(){ rolavel.scrollLeft = (rolavel.scrollWidth - rolavel.clientWidth) * 0.42; }
+  centraTela(); addEventListener('load', centraTela);
 
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) carregaTodas(); });
     }, {rootMargin:'600px 0px'}).observe(fita);
-    // no celular, cada bloco acende a parte da tela de que fala quando passa pelo meio
-    if (!mouse.matches){
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if (e.isIntersecting) foca(e.target); });
-      }, {rootMargin:'-45% 0px -45% 0px'});
-      itens.forEach(function(li){ io.observe(li); });
-    }
     if (reduz.matches) junta.classList.add('junto');
     else new IntersectionObserver(function(es, o){
       es.forEach(function(e){ if (e.isIntersecting){ junta.classList.add('junto'); o.disconnect(); } });

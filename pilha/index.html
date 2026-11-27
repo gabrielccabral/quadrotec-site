@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pilha · empilhamento de foco pra foto de joia e produto · Quadro Tec</title>
-<meta name="description" content="O Pilha junta fotos feitas em várias distâncias de foco numa imagem nítida de ponta a ponta. App de Mac da Quadro Tec, em desenvolvimento.">
+<title>Pilha · focus stacking pra foto de joia e produto · Quadro Tec</title>
+<meta name="description" content="O Pilha é um aplicativo de focus stacking. Empilha o foco de várias fotos numa imagem nítida de ponta a ponta. App de Mac da Quadro Tec, em desenvolvimento.">
 <link rel="canonical" href="https://quadrotec.com.br/pilha/">
 <meta name="theme-color" content="#07110b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Quadro Tec">
 <meta property="og:url" content="https://quadrotec.com.br/pilha/">
-<meta property="og:title" content="Pilha · várias fotos de foco, uma imagem nítida inteira">
-<meta property="og:description" content="Empilhamento de foco pra foto de joia, produto pequeno e comida de perto. App de Mac da Quadro Tec, em desenvolvimento.">
+<meta property="og:title" content="Pilha · focus stacking: o foco de várias fotos numa imagem só">
+<meta property="og:description" content="Aplicativo de focus stacking pra foto de joia, produto pequeno e comida de perto. App de Mac da Quadro Tec, em desenvolvimento.">
 <meta property="og:image" content="https://quadrotec.com.br/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -107,6 +107,24 @@ img,svg{display:block}
 .fecho strong{color:var(--gelo);font-weight:600}
 .rola{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--fio-forte),transparent);opacity:var(--co,1)}
 
+/* ============ O APLICATIVO: a tela de verdade ============ */
+.app{padding:clamp(70px,12vh,140px) var(--gutter) clamp(30px,6vh,70px);max-width:1320px;margin:0 auto}
+.app > header{display:flex;flex-direction:column;gap:16px;max-width:46em;margin-bottom:clamp(28px,5vh,52px)}
+.app h2{font-size:clamp(28px,3.4vw,50px)}
+.moldura{perspective:1800px}
+.tela-app{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -30px rgba(0,0,0,.8);transform-origin:50% 100%;
+  transform:rotateX(calc((1 - var(--t,1))*22deg)) scale(calc(.92 + .08*var(--t,1)))}
+.tela-app img{width:100%;height:auto}
+.tela-app::after{content:"";position:absolute;inset:-10% -60%;mix-blend-mode:screen;pointer-events:none;opacity:calc((1 - var(--t,1))*1.6);
+  background:linear-gradient(104deg,rgba(230,239,234,0) 38%,rgba(230,239,234,.025) 45%,rgba(236,244,230,.09) 50%,rgba(230,239,234,.025) 55%,rgba(230,239,234,0) 62%);transform:translateX(calc((var(--t,1) - .5)*90%))}
+.dica{display:none;margin-top:10px;font-size:13px;color:var(--nevoa)}
+.detalhes{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,40px);margin-top:clamp(28px,5vh,52px)}
+.detalhes figure{display:flex;flex-direction:column;gap:14px}
+.detalhes .caixa{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--fio-forte)}
+.detalhes img{width:100%;height:auto}
+.detalhes figcaption{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--nevoa);max-width:30em}
+.detalhes figcaption b{font-family:var(--tit);font-stretch:130%;font-weight:800;font-size:19px;color:var(--gelo);line-height:1.1}
+
 /* ============ A PROVA: um quadro contra a pilha ============ */
 .prova{padding:clamp(70px,12vh,140px) var(--gutter);max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center}
 .prova .texto{display:flex;flex-direction:column;gap:18px}
@@ -180,6 +198,13 @@ footer a:hover{color:var(--gelo)}
   .fecho{font-size:13px;line-height:1.4}
   .rola{display:none}
   .prova{grid-template-columns:1fr}
+  .moldura{margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .moldura::-webkit-scrollbar{display:none}
+  .tela-app{width:880px;transform:none}
+  .tela-app::after{display:none}
+  .dica{display:block}
+  .detalhes{grid-template-columns:1fr}
+  .detalhes .p-quadros .caixa{max-width:320px}
   .passos{grid-template-columns:1fr;gap:40px}
   .passo .quadro{max-width:420px}
   .vitrine{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -194,6 +219,8 @@ footer a:hover{color:var(--gelo)}
   .lapide{height:auto}
   .palco{position:relative;height:auto;min-height:100svh;padding-bottom:80px}
   .rola{display:none}
+  .tela-app{transform:none}
+  .tela-app::after{display:none}
   .pilula,.pilula svg{transition:none}
 }
 </style>
@@ -210,6 +237,7 @@ footer a:hover{color:var(--gelo)}
 <nav class="nav" aria-label="principal">
   <a href="/" aria-label="Quadro Tec, página inicial"><svg class="logo" viewBox="-6 -6 852 151.8" role="img" aria-label="Quadro Tec"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg></a>
   <div class="direita">
+    <a class="txt" href="#app">o app</a>
     <a class="txt" href="#como">como funciona</a>
     <a class="txt" href="/#casa">aplicativos</a>
     <a class="txt" href="#bancada">contato</a>
@@ -223,9 +251,9 @@ footer a:hover{color:var(--gelo)}
 <section class="lapide" aria-label="Pilha">
   <div class="palco">
     <div class="abre">
-      <div class="linha"><span class="olho">Pilha · app de Mac</span><span class="selo">em desenvolvimento</span></div>
-      <h1 class="tit">Várias fotos de foco. Uma imagem nítida inteira.</h1>
-      <p class="corpo">De perto, a lente só deixa nítida uma fatia da peça. O Pilha junta as fotos feitas em várias distâncias de foco e entrega a joia em foco de ponta a ponta.</p>
+      <div class="linha"><span class="olho">Pilha · focus stacking pra Mac</span><span class="selo">em desenvolvimento</span></div>
+      <h1 class="tit">Empilha o foco de várias fotos numa imagem só.</h1>
+      <p class="corpo">O Pilha é um aplicativo de focus stacking. De perto, a lente deixa nítida só uma fatia da peça. Você fotografa em vários pontos de foco e ele junta tudo numa foto nítida de ponta a ponta.</p>
     </div>
 
     <div class="palco3d" role="img" aria-label="Cinco fotos da mesma pulseira, cada uma nítida num trecho diferente, se juntam numa foto só, nítida inteira.">
@@ -243,11 +271,30 @@ footer a:hover{color:var(--gelo)}
   </div>
 </section>
 
+<!-- O APLICATIVO -->
+<section class="app" id="app" aria-labelledby="t-app">
+  <header>
+    <span class="olho">o aplicativo</span>
+    <h2 class="tit" id="t-app">A tela do Pilha, com uma pilha de verdade aberta.</h2>
+    <p class="corpo">As 20 fotos da pulseira da Bormam, empilhadas no app. À esquerda, os quadros. No meio, a primeira foto ao lado do resultado. À direita, os ajustes. Embaixo, o botão que empilha.</p>
+  </header>
+  <div class="moldura">
+    <div class="tela-app">
+      <img src="/assets/pilha/tela-app.webp" width="1800" height="1125" alt="Tela do Pilha: a lista de 20 quadros à esquerda, a primeira foto da pulseira ao lado do resultado empilhado no centro, ajustes de raio e suavização à direita e o botão de renderizar embaixo." loading="lazy" decoding="async">
+    </div>
+  </div>
+  <p class="dica">Arrasta pro lado pra ver a tela inteira.</p>
+  <div class="detalhes">
+    <figure class="p-quadros"><div class="caixa"><img src="/assets/pilha/app-quadros.webp" width="493" height="493" alt="Grade com as miniaturas numeradas dos quadros da pilha." loading="lazy" decoding="async"></div><figcaption><b>Os quadros</b>Cada foto da pilha, em ordem de foco. Um clique mostra a foto ao lado do resultado.</figcaption></figure>
+    <figure class="p-lado"><div class="caixa"><img src="/assets/pilha/app-lado-a-lado.webp" width="1400" height="1113" alt="O app em 100%: à esquerda a primeira foto, com as pedras borradas. À direita o resultado, com cada pedra nítida." loading="lazy" decoding="async"></div><figcaption><b>O lado a lado</b>A foto e o resultado no mesmo ponto, com o zoom andando junto. Em 100%, dá pra conferir pedra por pedra.</figcaption></figure>
+  </div>
+</section>
+
 <!-- A PROVA -->
 <section class="prova" id="prova" aria-labelledby="t-prova">
   <div class="texto">
     <span class="olho">a prova</span>
-    <h2 class="tit" id="t-prova">Uma foto da pilha contra o resultado.</h2>
+    <h2 class="tit" id="t-prova">Uma foto só contra o focus stacking.</h2>
     <p class="corpo">Arrasta a linha. De um lado, uma foto só, como saiu da câmera. Do outro, as vinte juntas.</p>
     <p class="legenda"><b>Pulseira da Bormam, 20 fotos.</b> À esquerda, a primeira da sequência: só a ponta de baixo está em foco. À direita, as 20 empilhadas no Pilha.</p>
   </div>
@@ -265,7 +312,7 @@ footer a:hover{color:var(--gelo)}
 <section class="como" id="como" aria-labelledby="t-como">
   <header>
     <span class="olho">como funciona</span>
-    <h2 class="tit" id="t-como">Três passos, da câmera ao Lightroom.</h2>
+    <h2 class="tit" id="t-como">Focus stacking em três passos, da câmera ao Lightroom.</h2>
   </header>
   <ol class="passos">
     <li class="passo">
@@ -279,9 +326,9 @@ footer a:hover{color:var(--gelo)}
       <p>As fotos da sequência de foco, do Lightroom ou de uma pasta. Cada uma nítida num ponto.</p>
     </li>
     <li class="passo">
-      <div class="quadro" role="img" aria-label="Mapa da pulseira em tons de verde: cada tom mostra qual foto estava nítida naquele ponto.">
-        <img src="/assets/pilha/passo-2.webp" width="480" height="720" alt="" loading="lazy" decoding="async">
-        <span class="rot">onde cada foto está nítida</span>
+      <div class="quadro" role="img" aria-label="Mapa do Pilha sobre a pulseira: laranja embaixo, azul em cima. Cada cor mostra de qual foto veio aquele ponto.">
+        <img src="/assets/pilha/passo-2.webp" width="480" height="719" alt="" loading="lazy" decoding="async">
+        <span class="rot">o mapa do app: de qual foto veio cada ponto</span>
       </div>
       <span class="num">2</span>
       <h3 class="tit">Ele alinha e junta.</h3>
@@ -319,7 +366,7 @@ footer a:hover{color:var(--gelo)}
   <svg class="logo-grande" viewBox="-6 -6 852 151.8" aria-hidden="true"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg>
   <span class="selo">em desenvolvimento</span>
   <h2 class="tit" id="t-bancada">O Pilha ainda está na bancada.</h2>
-  <p class="corpo">É um app de Mac que a gente usa nos nossos próprios trabalhos de foto. Ainda não abre pro público. As fotos desta página são da Bormam, empilhadas nele.</p>
+  <p class="corpo">É o aplicativo de focus stacking que a gente usa nos nossos próprios trabalhos de foto. Roda no Mac e ainda não abre pro público. As fotos desta página são da Bormam, empilhadas nele.</p>
   <a class="pilula" href="/carrossel/">Enquanto isso, use o Quadro Carrossel <svg><use href="#seta"/></svg></a>
   <p class="contato"><a href="/">Conhecer a Quadro Tec</a> · Fala com a gente: <a href="mailto:contato@quadrotec.com.br">contato@quadrotec.com.br</a></p>
 </section>
@@ -429,6 +476,18 @@ footer a:hover{color:var(--gelo)}
   if (reduz.addEventListener) reduz.addEventListener('change', iniciar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(iniciar);
   iniciar();
+
+  /* ---- a tela do app se endireita conforme entra ---- */
+  var appSec = document.getElementById('app');
+  var telaApp = appSec.querySelector('.tela-app');
+  function cenaApp(){
+    if (reduz.matches || innerWidth <= 820){ telaApp.style.setProperty('--t', 1); return; }
+    var r = telaApp.getBoundingClientRect(), vh = innerHeight;
+    telaApp.style.setProperty('--t', suave(clamp((vh - r.top) / (vh * 0.7))).toFixed(3));
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(cenaApp); }, {passive:true});
+  addEventListener('resize', cenaApp);
+  cenaApp();
 
   /* ---- comparador: arrasta com dedo ou mouse, setas no teclado ---- */
   var cmp = document.getElementById('compara');
