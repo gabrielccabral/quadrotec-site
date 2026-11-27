@@ -139,29 +139,38 @@ img,svg{display:block}
 .hit .dados{font-size:13px}
 .fonte{grid-column:1/-1;font-size:13px;color:var(--nevoa);padding-top:8px;max-width:46em}
 
+/* ============ CENA 1b · A TELA DE VERDADE ============ */
+.vitrine{padding:clamp(56px,10vh,120px) var(--gutter) clamp(40px,8vh,100px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,5vh,52px)}
+.vitrine header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.vitrine h2{font-size:clamp(28px,3.4vw,50px);max-width:16em}
+.vitrine header .corpo{text-align:center}
+.vitrine .moldura{width:100%;max-width:1080px;perspective:1800px}
+.tela{position:relative;border-radius:12px;overflow:hidden;background:var(--fundo2);box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -30px rgba(0,0,0,.85);transform-origin:50% 100%;
+  transform:rotateX(calc((1 - var(--t,1))*24deg)) scale(calc(.9 + .1*var(--t,1)))}
+.tela img{width:100%;height:auto}
+.tela::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(236,244,230,.16),inset 0 0 0 1px rgba(236,244,230,.05)}
+.vitrine figcaption{font-size:14px;color:var(--nevoa);text-align:center;max-width:40em;margin-top:18px}
+@supports (animation-timeline: view()){
+  .sda .tela{animation:assenta linear both;animation-timeline:view();animation-range:entry 5% cover 40%}
+}
+@keyframes assenta{from{transform:rotateX(24deg) scale(.9)}to{transform:none}}
+
 /* ============ CENA 3 · O CAMINHO ============ */
 .caminho{padding:clamp(70px,12vh,140px) var(--gutter);max-width:1320px;margin:0 auto;border-top:1px solid var(--fio)}
 .caminho > header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(40px,7vh,72px)}
 .caminho h2{font-size:clamp(30px,4.2vw,60px);max-width:13em}
-.passos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);position:relative}
-/* o trilho acende com a rolagem, de um passo pro outro */
-.passos::before,.passos::after{content:"";position:absolute;left:0;right:0;top:calc(var(--qh) + 22px);height:1px;background:var(--fio)}
-.passos::after{background:linear-gradient(90deg,var(--oliva),var(--brilho));transform-origin:0 50%;transform:scaleX(var(--f,1));transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.passos{--qh:clamp(180px,19vw,250px)}
-@supports (animation-timeline: view()){
-  .sda .passos::after{transition:none;animation:trilho linear both;animation-timeline:view();animation-range:entry 40% cover 60%}
-}
-@keyframes trilho{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.passos{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,7vh,80px) clamp(28px,4vw,64px);align-items:start}
 .passo{display:flex;flex-direction:column;gap:12px}
-.quadro{height:var(--qh);width:auto;align-self:flex-start;aspect-ratio:9/16;border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(180deg,#10211a,#0a1610);box-shadow:inset 0 0 0 1px rgba(196,224,209,.16),inset 0 1px 0 rgba(236,244,230,.18)}
-.quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.quadro .ln{position:absolute;left:14%;height:5px;border-radius:1px;background:rgba(230,239,234,.75)}
-.quadro .ln.f{background:rgba(157,179,76,.85)}
-.quadro .tag{position:absolute;left:14%;height:14px;width:42%;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(214,232,162,.55)}
-/* produção: a colagem chegando em pedaços */
-.quadro.colagem img{-webkit-mask:linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0);clip-path:polygon(0 0,100% 0,100% 34%,72% 44%,86% 60%,40% 68%,30% 100%,0 100%)}
-.quadro.colagem::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(7,17,11,0) 0 14px,rgba(7,17,11,.35) 14px 15px)}
-.marco{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative;z-index:1}
+/* recorte da tela real daquele momento */
+.recorte{margin:0 0 6px}
+.recorte .vidro{position:relative;border-radius:10px;overflow:hidden;background:var(--fundo2);box-shadow:0 0 0 1px var(--fio-forte),0 26px 60px -30px rgba(0,0,0,.85)}
+.recorte img{width:100%;height:auto}
+.recorte .vidro::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(236,244,230,.14)}
+.recorte figcaption{font-size:13px;color:var(--nevoa);margin-top:10px}
+.recorte .so-cel{display:none}
+.recorte.alto .vidro{max-height:min(460px,70vw)}
+.recorte.alto img{object-fit:cover;object-position:top}
+.marco{display:flex;align-items:center;gap:10px}
 .marco b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--abismo);box-shadow:inset 0 0 0 1px var(--luz);font:700 11px/1 var(--txt);color:var(--brilho)}
 .passo h3{font-size:clamp(22px,2vw,30px)}
 .passo .corpo{font-size:15px}
@@ -206,17 +215,19 @@ footer a:hover{color:var(--gelo)}
   .hit .num{font-size:clamp(26px,8vw,40px)}
   .hits{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fonte{grid-column:auto;align-self:end;padding-top:0}
-  .passos{grid-template-columns:1fr;gap:44px;--qh:200px}
-  .passo{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:10px;align-items:start}
-  .passo .quadro{grid-row:1/5}
-  .marco{margin-top:0}
-  .passos::before,.passos::after{display:none}
+  .passos{grid-template-columns:minmax(0,1fr);gap:56px}
+  .passo,.recorte{min-width:0;max-width:100%}
+  /* captura larga: no celular fica no tamanho de leitura e desliza pro lado dentro da moldura */
+  .recorte.larga .pan{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .recorte.larga .pan::-webkit-scrollbar{display:none}
+  .recorte.larga img{width:720px;max-width:none}
+  .recorte.alto.larga img{width:640px}
+  .recorte.alto .vidro{max-height:420px}
+  .recorte .so-cel{display:inline}
+  .vitrine .moldura{max-width:340px}
+  .tela{border-radius:22px}
   .pra{grid-template-columns:1fr}
   .quem .pilula{height:auto;min-height:52px;padding:14px 24px;line-height:1.25;text-align:left}
-}
-@media (max-width:420px){
-  .passos{--qh:168px}
-  .passo .corpo{font-size:14px}
 }
 @media (max-width:820px) and (max-height:700px){ .abre .corpo{display:none} }
 
@@ -231,7 +242,7 @@ footer a:hover{color:var(--gelo)}
   .lam{transition:none}
   .destaque .capa,.sda .destaque .capa{animation:none!important;transform:none!important}
   .capa::after{display:none}
-  .passos::after,.sda .passos::after{animation:none!important;transform:none!important;transition:none}
+  .tela,.sda .tela{animation:none!important;transform:none!important}
   .pilula,.pilula svg{transition:none}
 }
 </style>
@@ -248,6 +259,7 @@ footer a:hover{color:var(--gelo)}
 <nav class="nav" aria-label="principal">
   <a href="/" aria-label="Quadro Tec, página inicial"><svg class="logo" viewBox="-6 -6 852 151.8" role="img" aria-label="Quadro Tec"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg></a>
   <div class="direita">
+    <a class="txt" href="#mesa">a mesa</a>
     <a class="txt" href="#hits">os reels</a>
     <a class="txt" href="#caminho">como funciona</a>
     <a class="txt" href="/">Quadro Tec</a>
@@ -275,6 +287,23 @@ footer a:hover{color:var(--gelo)}
     </div>
     <div class="rola" aria-hidden="true"></div>
   </div>
+</section>
+
+<!-- CENA 1b: a tela real da mesa -->
+<section class="vitrine" id="mesa" aria-labelledby="t-mesa">
+  <header>
+    <span class="olho">a mesa, de verdade</span>
+    <h2 class="tit" id="t-mesa">É assim que o Pauta abre.</h2>
+  </header>
+  <figure class="moldura">
+    <div class="tela">
+      <picture>
+        <source media="(max-width:820px)" srcset="/assets/pauta/tela-mesa-celular.webp" width="780" height="1317">
+        <img src="/assets/pauta/tela-mesa.webp" width="1600" height="1400" alt="Tela da mesa do Pauta: a pergunta o que vira reel hoje, a caixa pra colar um link ou contar a ideia, as pautas sugeridas e as últimas peças do acervo." loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <figcaption>A tela da mesa: uma caixa pra começar a pauta, as pautas sugeridas e o acervo do que já saiu.</figcaption>
+  </figure>
 </section>
 
 <!-- CENA 2: os reels que mais rodaram -->
@@ -341,28 +370,28 @@ footer a:hover{color:var(--gelo)}
   </header>
   <ol class="passos">
     <li class="passo">
-      <div class="quadro" aria-hidden="true"><i class="ln" style="top:42%;width:58%"></i><i class="ln" style="top:48%;width:40%"></i></div>
+      <figure class="recorte"><div class="vidro"><img src="/assets/pauta/passo-ideia.webp" width="1200" height="322" alt="Caixa de entrada da mesa: cola um link, conta a ideia ou fala no microfone." loading="lazy" decoding="async"></div><figcaption>A caixa de entrada da mesa.</figcaption></figure>
       <div class="marco"><b>1</b><span class="olho">ideia</span></div>
       <h3 class="tit">Começa por uma linha.</h3>
-      <p class="corpo">Cola o link de uma notícia ou de um post, ou escreve a pauta do seu jeito. Ela entra na mesa como um cartão.</p>
+      <p class="corpo">Cola o link de uma notícia ou de um post, conta a ideia ou fala no microfone. A pauta entra na mesa.</p>
     </li>
     <li class="passo">
-      <div class="quadro" aria-hidden="true"><i class="ln" style="top:24%;width:62%"></i><i class="ln" style="top:30%;width:46%"></i><i class="tag" style="top:40%"></i><i class="ln f" style="top:52%;width:54%"></i><i class="ln" style="top:58%;width:36%"></i><i class="tag" style="top:68%"></i></div>
+      <figure class="recorte larga"><div class="vidro"><div class="pan"><img src="/assets/pauta/passo-pesquisa.webp" width="1200" height="276" alt="Lista de fontes de um reel, cada uma com veículo, data, o trecho que sustenta a frase e o link." loading="lazy" decoding="async"></div></div><figcaption>As fontes de um reel publicado, com trecho e link. <span class="so-cel">Deslize pro lado pra ler.</span></figcaption></figure>
       <div class="marco"><b>2</b><span class="olho">pesquisa</span></div>
       <h3 class="tit">Cada fato com a fonte do lado.</h3>
       <p class="corpo">O Pauta junta as fontes e desenha o caminho do vídeo: a primeira frase, o que dizer e de onde vem cada dado. Você aprova antes de seguir.</p>
     </li>
     <li class="passo">
-      <div class="quadro colagem" aria-hidden="true"><img src="/assets/pauta/hit-4.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"></div>
+      <figure class="recorte larga"><div class="vidro"><div class="pan"><img src="/assets/pauta/passo-producao.webp" width="1200" height="483" alt="Cartão do filme em revisão, com a capa, a duração, as conferências feitas e os botões rever, tá bom posta e muda." loading="lazy" decoding="async"></div></div><figcaption>O filme em revisão, com as conferências feitas. <span class="so-cel">Deslize pro lado pra ler.</span></figcaption></figure>
       <div class="marco"><b>3</b><span class="olho">produção</span></div>
       <h3 class="tit">As lâminas viram filme.</h3>
       <p class="corpo">Com o caminho aprovado, a mesa monta as lâminas, a narração e o som. Você revisa cada etapa e pede ajuste onde quiser.</p>
     </li>
     <li class="passo">
-      <div class="quadro" aria-hidden="true"><img src="/assets/pauta/hit-4.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"></div>
+      <figure class="recorte alto larga"><div class="vidro"><div class="pan"><img src="/assets/pauta/passo-pronto.webp" width="1200" height="1030" alt="Página de um reel pronto no acervo: capa, título Deve ser difícil, duração e o selo postado no TikTok e no Instagram." loading="lazy" decoding="async"></div></div><figcaption>O reel pronto no acervo, já postado. <span class="so-cel">Deslize pro lado pra ler.</span></figcaption></figure>
       <div class="marco"><b>4</b><span class="olho">vídeo pronto</span></div>
       <h3 class="tit">Pronto pra postar.</h3>
-      <p class="corpo">Sai o vídeo em 9:16, com legenda na tela, texto do post e a lista de fontes. É só publicar.</p>
+      <p class="corpo">Sai o vídeo em 9:16, com legenda na tela, texto do post e a lista de fontes. Fica guardado no acervo, com as versões.</p>
     </li>
   </ol>
 </section>
@@ -496,8 +525,14 @@ footer a:hover{color:var(--gelo)}
     destaque.style.setProperty('--t', suave(t).toFixed(3));
   }
 
+  var vitrine = document.querySelector('.vitrine');
+  function cena1b(){
+    if (temSDA) return;
+    var r = vitrine.getBoundingClientRect(), vh = innerHeight;
+    vitrine.style.setProperty('--t', suave(clamp((vh * 0.95 - r.top) / (vh * 0.7))).toFixed(3));
+  }
   var pedido = false;
-  function quadro(){ pedido = false; if (!reduz.matches){ cena1(); cena2(); } }
+  function quadro(){ pedido = false; if (!reduz.matches){ cena1(); cena1b(); cena2(); } }
   function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(quadro); } }
 
   function iniciar(){
