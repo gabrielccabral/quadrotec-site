@@ -678,5 +678,31 @@ footer a:hover{color:var(--gelo)}
   }
 })();
 </script>
+<script>
+/* Contagem de visitas, sem cookie e sem identificar ninguém: soma 1 por dia e
+   por origem (?o=bio|dm|tiktok) e repassa a origem pro app. Detalhe na política
+   de privacidade do Quadro Carrossel. */
+(function () {
+  var CONTAR = 'https://southamerica-east1-quadro-carrossel-app.cloudfunctions.net/contar';
+  var APP = 'https://quadro-carrossel-app.web.app';
+  var ORIGENS = ['bio', 'dm', 'tiktok', 'direto', 'outro'];
+  var o = '';
+  try { o = (new URLSearchParams(location.search).get('o') || '').toLowerCase().slice(0, 20); } catch (e) {}
+  o = o ? (ORIGENS.indexOf(o) >= 0 ? o : 'outro') : 'direto';
+  function conta(e) {
+    if (!/(^|\.)quadrotec\.com\.br$/.test(location.hostname)) return;
+    try { fetch(CONTAR + '?e=' + e + '&o=' + o, { mode: 'no-cors', keepalive: true, credentials: 'omit' }); } catch (x) {}
+  }
+  try {
+    if (!sessionStorage.getItem('qtVisita')) { sessionStorage.setItem('qtVisita', '1'); conta('visita'); }
+  } catch (e) { conta('visita'); }
+  document.querySelectorAll('a[href^="' + APP + '"]').forEach(function (a) {
+    var u = a.getAttribute('href');
+    if (/\/(termos|privacidade)/.test(u)) return;
+    if (o !== 'direto') a.setAttribute('href', APP + '/?o=' + o);
+    a.addEventListener('click', function () { conta('clique'); });
+  });
+})();
+</script>
 </body>
 </html>
