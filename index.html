@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quadro Tec · ferramentas pra quem cria com imagem</title>
 <meta name="description" content="A Quadro Tec é uma empresa de software de São Paulo que faz ferramentas pra quem cria com imagem. A primeira aberta pra todo mundo é o Quadro Carrossel, o editor de carrossel e stories pro Instagram, direto no navegador.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://quadrotec.com.br/">
 <meta name="theme-color" content="#07110b">
 
@@ -29,34 +30,55 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://quadrotec.com.br/#site",
+   "url": "https://quadrotec.com.br/",
+   "name": "Quadro Tec",
+   "inLanguage": "pt-BR",
+   "publisher": {
+    "@id": "https://quadrotec.com.br/#empresa"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://quadrotec.com.br/#empresa",
+   "name": "Quadro Tec",
+   "legalName": "QUADRO TEC LTDA",
+   "taxID": "69.126.339/0001-35",
+   "url": "https://quadrotec.com.br/",
+   "logo": "https://quadrotec.com.br/icone-512.png",
+   "email": "contato@quadrotec.com.br",
+   "foundingDate": "2026",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+   },
+   "founder": [
     {
-      "@type": "Organization",
-      "@id": "https://quadrotec.com.br/#empresa",
-      "name": "Quadro Tec",
-      "legalName": "QUADRO TEC LTDA",
-      "taxID": "69.126.339/0001-35",
-      "url": "https://quadrotec.com.br/",
-      "logo": "https://quadrotec.com.br/icone-512.png",
-      "email": "contato@quadrotec.com.br",
-      "foundingDate": "2026",
-      "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"},
-      "founder": [
-        {"@type": "Person", "name": "Gabriel Cabral", "jobTitle": "Produto e código"},
-        {"@type": "Person", "name": "Felipe Gabriel", "jobTitle": "Sócio, negócio e testes"}
-      ]
+     "@type": "Person",
+     "name": "Gabriel Cabral",
+     "jobTitle": "Produto e código"
     },
     {
-      "@type": "SoftwareApplication",
-      "name": "Quadro Carrossel",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Navegador (web)",
-      "url": "https://quadro-carrossel-app.web.app",
-      "publisher": {"@id": "https://quadrotec.com.br/#empresa"},
-      "inLanguage": "pt-BR"
+     "@type": "Person",
+     "name": "Felipe Gabriel",
+     "jobTitle": "Sócio, negócio e testes"
     }
-  ]
+   ],
+   "sameAs": [
+    "https://www.instagram.com/qdr.crsl/"
+   ],
+   "description": "Empresa de software de São Paulo que faz ferramentas pra quem cria com imagem. Primeira ferramenta aberta ao público: o Quadro Carrossel, editor de carrossel e stories pro Instagram no navegador."
+  },
+  {
+   "@id": "https://quadrotec.com.br/carrossel/#app"
+  }
+ ]
 }
 </script>
 

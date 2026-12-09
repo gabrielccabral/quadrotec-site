@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quadro Carrossel · editor de carrossel e stories pro Instagram</title>
 <meta name="description" content="Editor no navegador pra montar carrossel e stories do Instagram. Solta foto, vídeo e texto na mesa, arrasta pras lâminas e exporta fatiado, na ordem de postar. Grátis pra começar.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://quadrotec.com.br/carrossel/">
 <meta name="theme-color" content="#07110b">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -251,6 +252,19 @@ img,svg{display:block}
 .plano .nota{font-size:15px;color:var(--nevoa)}
 .plano .pilula{align-self:flex-start;margin-top:auto}
 
+/* ============ DÚVIDAS ============ */
+.duvidas{padding:clamp(70px,12vh,150px) var(--gutter);max-width:1320px;margin:0 auto}
+.duvidas > header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(28px,5vh,52px)}
+.duvidas h2{font-size:clamp(32px,5vw,72px);max-width:12em}
+.duvidas details{border-top:1px solid var(--fio-forte)}
+.duvidas details:last-of-type{border-bottom:1px solid var(--fio-forte)}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;font:650 clamp(17px,1.6vw,21px)/1.3 var(--txt);color:var(--gelo)}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"+";flex:none;font:500 26px/1 var(--txt);color:var(--luz);transition:transform .3s}
+.duvidas details[open] summary::after{transform:rotate(45deg)}
+.duvidas summary:hover{color:var(--brilho)}
+.duvidas details p{padding:0 0 26px;max-width:46em;color:var(--nevoa)}
+
 /* ============ QUEM FAZ ============ */
 .quem{padding:clamp(70px,12vh,140px) var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;position:relative;overflow:hidden}
 .quem .logo-grande{width:min(88vw,760px);color:var(--luz)}
@@ -313,6 +327,167 @@ footer a:hover{color:var(--gelo)}
   .plano.pro::before,.plano.pro::after{transition:none}
 }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://quadrotec.com.br/carrossel/#app",
+   "name": "Quadro Carrossel",
+   "alternateName": [
+    "Quadro",
+    "Quadro Carrossel app"
+   ],
+   "url": "https://quadrotec.com.br/carrossel/",
+   "installUrl": "https://quadro-carrossel-app.web.app",
+   "applicationCategory": "DesignApplication",
+   "applicationSubCategory": "Editor de carrossel e stories pro Instagram",
+   "operatingSystem": "Navegador (web), no computador",
+   "inLanguage": "pt-BR",
+   "description": "Editor no navegador pra montar carrossel e stories do Instagram. Solta foto, vídeo e texto na mesa, arrasta pras lâminas e exporta fatiado, na ordem de postar.",
+   "image": "https://quadrotec.com.br/assets/img/og-carrossel.jpg",
+   "screenshot": "https://quadrotec.com.br/assets/img/editor-barkatu.webp",
+   "featureList": [
+    "Mesa com foto, vídeo e texto soltos",
+    "Carrossel panorâmico: a foto atravessa a emenda entre slides",
+    "Export fatiado em PNG ou MP4, na ordem de postar",
+    "Formatos 1:1, 4:5, 3:4 e 9:16",
+    "Roleta de fotos, gif 3D e fotossequência em MP4",
+    "Recorte de fundo com um clique",
+    "Molduras e templates"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "name": "Grátis",
+    "price": "0",
+    "priceCurrency": "BRL",
+    "description": "Carrossel de até 3 lâminas, foto e texto, export em PNG."
+   },
+   "publisher": {
+    "@id": "https://quadrotec.com.br/#empresa"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://quadrotec.com.br/carrossel/#pagina",
+   "url": "https://quadrotec.com.br/carrossel/",
+   "name": "Quadro Carrossel · editor de carrossel e stories pro Instagram",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://quadrotec.com.br/#site"
+   },
+   "about": {
+    "@id": "https://quadrotec.com.br/carrossel/#app"
+   },
+   "dateModified": "2026-12-09"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Quadro Tec",
+     "item": "https://quadrotec.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Quadro Carrossel",
+     "item": "https://quadrotec.com.br/carrossel/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://quadrotec.com.br/carrossel/#duvidas",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O que é o Quadro Carrossel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É um editor de carrossel e stories pro Instagram que roda no navegador. Você solta foto, vídeo e texto numa mesa, arrasta pra dentro das lâminas (os slides do carrossel) e exporta tudo fatiado, na ordem de postar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Precisa instalar alguma coisa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O Quadro abre no navegador do computador e você começa na hora. A conta dá pra criar pelo celular."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O Quadro Carrossel é grátis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Começa grátis: carrossel de até 3 lâminas, com foto e texto, exportando em PNG. O plano Pro vem aí, por mês e sem fidelidade, e libera carrossel completo, vídeo, roleta de fotos, gif 3D, fotossequência em MP4 e stories em sequência."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quais formatos do Instagram ele faz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Os quatro: 1:1 quadrado, 4:5 retrato, 3:4 retrato alto e 9:16 pra stories. Cada lâmina já sai no tamanho certo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como faço uma foto continuar de um slide pro outro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Coloca a imagem por cima de duas ou três lâminas. O Quadro corta cada pedaço no lugar certo e, no Instagram, quem arrasta pro lado vê a foto seguir sem degrau. É o carrossel panorâmico."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Em que formato sai o arquivo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cada lâmina vira um arquivo, PNG ou MP4, numerado na sequência do carrossel. É só subir no Instagram na ordem em que chegou."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dá pra colocar vídeo e movimento no carrossel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dá. A roleta de fotos troca as imagens num slide só, no ritmo que você escolhe, e a lâmina sai em MP4. Gif 3D e fotossequência também viram vídeo. Essas ferramentas são do Pro."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que é a mesa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É a área em volta das lâminas. Você joga todo o material ali de uma vez e arrasta pro post só o que vai entrar. O que fica na mesa não aparece no export."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Qual a diferença pra um editor de design comum?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O Quadro é feito só pra carrossel: pensa na sequência inteira de uma vez, deixa a foto atravessar a emenda entre slides, guarda o material de fora na mesa e entrega os arquivos já fatiados e na ordem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quem faz o Quadro Carrossel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Quadro Tec, empresa de software de São Paulo criada em 2026 por Gabriel Cabral e Felipe Gabriel."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -328,6 +503,7 @@ footer a:hover{color:var(--gelo)}
   <div class="direita">
     <a class="txt" href="#recursos">o que faz</a>
     <a class="txt" href="#planos">grátis e pro</a>
+    <a class="txt" href="#duvidas">dúvidas</a>
     <a class="txt" href="/">Quadro Tec</a>
     <a class="pilula peq" href="https://quadro-carrossel-app.web.app">Criar conta grátis</a>
   </div>
@@ -498,6 +674,53 @@ footer a:hover{color:var(--gelo)}
       <p class="nota">Cria a conta grátis e marca "novidades": você fica sabendo primeiro quando o Pro abrir.</p>
     </div>
   </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+  <header>
+    <span class="olho">dúvidas</span>
+    <h2 class="tit" id="t-duvidas">Perguntas que sempre chegam.</h2>
+  </header>
+  <details>
+    <summary>O que é o Quadro Carrossel?</summary>
+    <p>É um editor de carrossel e stories pro Instagram que roda no navegador. Você solta foto, vídeo e texto numa mesa, arrasta pra dentro das lâminas (os slides do carrossel) e exporta tudo fatiado, na ordem de postar.</p>
+  </details>
+  <details>
+    <summary>Precisa instalar alguma coisa?</summary>
+    <p>Não. O Quadro abre no navegador do computador e você começa na hora. A conta dá pra criar pelo celular.</p>
+  </details>
+  <details>
+    <summary>O Quadro Carrossel é grátis?</summary>
+    <p>Começa grátis: carrossel de até 3 lâminas, com foto e texto, exportando em PNG. O plano Pro vem aí, por mês e sem fidelidade, e libera carrossel completo, vídeo, roleta de fotos, gif 3D, fotossequência em MP4 e stories em sequência.</p>
+  </details>
+  <details>
+    <summary>Quais formatos do Instagram ele faz?</summary>
+    <p>Os quatro: 1:1 quadrado, 4:5 retrato, 3:4 retrato alto e 9:16 pra stories. Cada lâmina já sai no tamanho certo.</p>
+  </details>
+  <details>
+    <summary>Como faço uma foto continuar de um slide pro outro?</summary>
+    <p>Coloca a imagem por cima de duas ou três lâminas. O Quadro corta cada pedaço no lugar certo e, no Instagram, quem arrasta pro lado vê a foto seguir sem degrau. É o carrossel panorâmico.</p>
+  </details>
+  <details>
+    <summary>Em que formato sai o arquivo?</summary>
+    <p>Cada lâmina vira um arquivo, PNG ou MP4, numerado na sequência do carrossel. É só subir no Instagram na ordem em que chegou.</p>
+  </details>
+  <details>
+    <summary>Dá pra colocar vídeo e movimento no carrossel?</summary>
+    <p>Dá. A roleta de fotos troca as imagens num slide só, no ritmo que você escolhe, e a lâmina sai em MP4. Gif 3D e fotossequência também viram vídeo. Essas ferramentas são do Pro.</p>
+  </details>
+  <details>
+    <summary>O que é a mesa?</summary>
+    <p>É a área em volta das lâminas. Você joga todo o material ali de uma vez e arrasta pro post só o que vai entrar. O que fica na mesa não aparece no export.</p>
+  </details>
+  <details>
+    <summary>Qual a diferença pra um editor de design comum?</summary>
+    <p>O Quadro é feito só pra carrossel: pensa na sequência inteira de uma vez, deixa a foto atravessar a emenda entre slides, guarda o material de fora na mesa e entrega os arquivos já fatiados e na ordem.</p>
+  </details>
+  <details>
+    <summary>Quem faz o Quadro Carrossel?</summary>
+    <p>A Quadro Tec, empresa de software de São Paulo criada em 2026 por Gabriel Cabral e Felipe Gabriel.</p>
+  </details>
 </section>
 
 <section class="quem" aria-labelledby="t-quem">

@@ -1,0 +1,36 @@
+# Quadro Tec
+
+> A Quadro Tec (QUADRO TEC LTDA, CNPJ 69.126.339/0001-35) é uma empresa de software de São Paulo, criada em 2026 por Gabriel Cabral e Felipe Gabriel. Faz ferramentas pra quem cria com imagem: fotógrafos, designers, social medias e criadores de conteúdo. A primeira ferramenta aberta ao público é o Quadro Carrossel, um editor de carrossel e stories pro Instagram que roda no navegador.
+
+## Quadro Carrossel
+
+O Quadro Carrossel é um editor no navegador pra montar carrossel e stories do Instagram. É feito só pra carrossel: pensa na sequência inteira de uma vez.
+
+- Mesa: você solta foto, vídeo e texto numa área em volta das lâminas (os slides) e arrasta pro post só o que vai entrar. O que fica na mesa não sai no arquivo.
+- Carrossel panorâmico: uma imagem pode atravessar duas ou três lâminas e continuar de um slide pro outro, sem degrau.
+- Export fatiado: cada lâmina vira um arquivo PNG ou MP4, numerado na ordem de postar.
+- Formatos do Instagram: 1:1, 4:5, 3:4 e 9:16 (stories).
+- Movimento: roleta de fotos, gif 3D e fotossequência saem em MP4.
+- Recorte de fundo com um clique, molduras e templates.
+- Roda no navegador do computador, sem instalar nada. A conta pode ser criada pelo celular.
+- Preço: começa grátis (carrossel de até 3 lâminas, foto e texto, export em PNG). O plano Pro, mensal e sem fidelidade, libera carrossel completo, vídeo, roleta, gif 3D, fotossequência e stories em sequência.
+- Idioma: português do Brasil.
+
+Páginas:
+- [Quadro Carrossel](https://quadrotec.com.br/carrossel/): o que é, recursos, grátis e Pro, perguntas frequentes
+- [Abrir o app](https://quadro-carrossel-app.web.app): o editor e a criação de conta
+- [Termos de uso](https://quadro-carrossel-app.web.app/termos)
+- [Privacidade](https://quadro-carrossel-app.web.app/privacidade)
+
+## Outras ferramentas da Quadro Tec (em desenvolvimento)
+
+- [Retoque](https://quadrotec.com.br/retoque/): você marca o tratamento na foto final de produto, joia e comida, e o Photoshop ou o Gemini faz o resto. Volta um PSD em camadas.
+- [Pilha](https://quadrotec.com.br/pilha/): focus stacking pra Mac. Empilha o foco de várias fotos numa imagem nítida de ponta a ponta.
+- [Clique](https://quadrotec.com.br/clique/): clique remoto pelo Mac. A câmera fica conectada pelo cabo e você clica de longe.
+- [Pauta](https://quadrotec.com.br/pauta/): mesa de produção de reels, da ideia ao vídeo pronto.
+
+## Contato
+
+- Site: https://quadrotec.com.br/
+- E-mail: contato@quadrotec.com.br
+- Instagram: https://www.instagram.com/qdr.crsl/
