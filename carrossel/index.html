@@ -908,7 +908,7 @@ footer a:hover{color:var(--gelo)}
 (function () {
   var CONTAR = 'https://southamerica-east1-quadro-carrossel-app.cloudfunctions.net/contar';
   var APP = 'https://quadro-carrossel-app.web.app';
-  var ORIGENS = ['bio', 'dm', 'tiktok', 'direto', 'outro'];
+  var ORIGENS = ['bio', 'dm', 'dm_gabriel', 'dm_quadro', 'tiktok', 'tiktok_resposta', 'post', 'stories', 'whatsapp', 'email', 'threads_gabriel', 'threads_felipe', 'threads_quadro', 'direto', 'outro'];
   var o = '';
   try { o = (new URLSearchParams(location.search).get('o') || '').toLowerCase().slice(0, 20); } catch (e) {}
   o = o ? (ORIGENS.indexOf(o) >= 0 ? o : 'outro') : 'direto';
