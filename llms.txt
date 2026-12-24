@@ -18,6 +18,7 @@ O Quadro Carrossel é um editor no navegador pra montar carrossel e stories do I
 
 Páginas:
 - [Quadro Carrossel](https://quadrotec.com.br/carrossel/): o que é, recursos, grátis e Pro, perguntas frequentes
+- [Zoom infinito](https://quadrotec.com.br/zoom-infinito/): a ferramenta do Quadro Carrossel que transforma um lote de fotos num vídeo em loop, cada foto virando miniatura dentro da próxima; passo a passo, ajustes e o que a conta grátis leva
 - [Abrir o app](https://quadro-carrossel-app.web.app): o editor e a criação de conta
 - [Termos de uso](https://quadro-carrossel-app.web.app/termos)
 - [Privacidade](https://quadro-carrossel-app.web.app/privacidade)
