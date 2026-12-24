@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zoom infinito com as suas fotos · Quadro Carrossel</title>
+<meta name="description" content="Escolhe as fotos, coloca na ordem e o Quadro monta o vídeo de zoom infinito: cada foto encolhe e vira miniatura dentro da próxima, em loop. Sem keyframe. Grátis pra fazer o primeiro.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://quadrotec.com.br/zoom-infinito/">
+<meta name="theme-color" content="#07110b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Quadro Tec">
+<meta property="og:url" content="https://quadrotec.com.br/zoom-infinito/">
+<meta property="og:title" content="Zoom infinito com as suas fotos · Quadro Carrossel">
+<meta property="og:description" content="Escolhe as fotos, coloca na ordem e o Quadro monta o vídeo: cada foto vira miniatura dentro da próxima, em loop. Grátis pra fazer o primeiro.">
+<meta property="og:image" content="https://quadrotec.com.br/assets/zoom/og-zoom-infinito.jpg">
+<meta property="og:image:secure_url" content="https://quadrotec.com.br/assets/zoom/og-zoom-infinito.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quadro de um vídeo de zoom infinito feito no Quadro Carrossel: uma foto de estádio com outra foto em miniatura dentro dela.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quadrotec.com.br/assets/zoom/og-zoom-infinito.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/zoom/capa.webp" type="image/webp">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(/assets/fontes/HostGrotesk-latin.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Host Grotesk";src:url(/assets/fontes/HostGrotesk-latinext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --abismo:#07110b;
+  --fundo2:#0a1610;
+  --faceta:#0e1d15;
+  --gelo:#e6efea;
+  --nevoa:#9db0a5;
+  --fio:rgba(196,224,209,.13);
+  --fio-forte:rgba(196,224,209,.24);
+  --luz:#9db34c;
+  --oliva:#758638;
+  --brilho:#d6e8a2;
+  --tit:"Anybody", "Host Grotesk", sans-serif;
+  --txt:"Host Grotesk", sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+  --nav:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--abismo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--abismo);color:var(--gelo);font-family:var(--txt);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg,video,canvas{display:block}
+::selection{background:var(--luz);color:var(--abismo)}
+:focus-visible{outline:2px solid var(--brilho);outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:calc(var(--nav) + 12px)}
+
+/* ---------- tipografia ---------- */
+.tit{font-family:var(--tit);font-stretch:142%;font-weight:860;letter-spacing:-.012em;line-height:.98;text-wrap:balance}
+.olho{font-family:var(--txt);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--luz)}
+.corpo{color:var(--nevoa);max-width:34em;text-wrap:pretty}
+
+/* ---------- botão pílula ---------- */
+.pilula{display:inline-flex;align-items:center;gap:.6em;height:52px;padding:0 26px;border-radius:999px;background:var(--luz);color:#0b1a0f;font:650 16px/1 var(--txt);text-decoration:none;letter-spacing:.005em;box-shadow:inset 0 1px 0 rgba(246,250,240,.38),inset 0 -1px 0 rgba(30,48,14,.25);transition:background .25s,transform .25s}
+.pilula:hover{background:var(--brilho)}
+.pilula:active{transform:translateY(1px)}
+.pilula svg{width:16px;height:16px;transition:transform .25s}
+.pilula:hover svg{transform:translateX(3px)}
+.pilula.peq{height:40px;padding:0 18px;font-size:14px}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter);background:linear-gradient(var(--abismo) 30%,rgba(7,17,11,0));}
+.nav .logo{width:118px;color:var(--luz)}
+.nav .direita{display:flex;align-items:center;gap:22px}
+.nav .direita a.txt{font-size:14px;color:var(--nevoa);text-decoration:none}
+.nav .direita a.txt:hover{color:var(--gelo)}
+
+/* ============ TOPO · O VÍDEO DE VERDADE ============ */
+.topo{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(26px,4.4vh,44px);padding:calc(var(--nav) + clamp(18px,5vh,54px)) var(--gutter) clamp(52px,9vh,110px);
+  background:radial-gradient(1100px 560px at 80% -10%,rgba(157,179,76,.12),transparent 62%) no-repeat}
+.abre{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.abre h1{font-size:clamp(30px,4.3vw,62px);max-width:19em}
+.abre .corpo{font-size:clamp(16px,1.35vw,19px);text-align:center;max-width:33em}
+.abre .aviso{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--nevoa);text-align:left}
+.abre .aviso svg{width:30px;height:18px;flex:none;color:var(--luz)}
+.cena{width:min(100%,1080px,calc((100svh - 170px)*1.5));display:flex;flex-direction:column;gap:14px}
+.moldura{position:relative;aspect-ratio:3/2;perspective:1800px}
+/* o quadro chega deitado e se endireita com a rolagem, como a tela do editor na página do Carrossel */
+.tela{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:var(--fundo2);box-shadow:0 0 0 1px var(--fio-forte),0 40px 90px -30px rgba(0,0,0,.8);transform-origin:50% 100%;
+  transform:rotateX(calc((1 - var(--t,1))*13deg)) scale(calc(.95 + .05*var(--t,1)))}
+.tela video{width:100%;height:100%;object-fit:cover}
+.tela::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;box-shadow:inset 0 1px 0 rgba(236,244,230,.16),inset 0 0 0 1px rgba(236,244,230,.04)}
+.tela::after{content:"";position:absolute;inset:-10% -60%;z-index:2;mix-blend-mode:screen;pointer-events:none;opacity:calc(1 - var(--t,1));
+  background:linear-gradient(104deg,rgba(230,239,234,0) 38%,rgba(230,239,234,.025) 45%,rgba(236,244,230,.085) 50%,rgba(230,239,234,.025) 55%,rgba(230,239,234,0) 62%);transform:translateX(calc((var(--t,1) - .5)*90%))}
+.tela video{cursor:pointer}
+/* com o vídeo parado, um botão grande no meio; tocando, nada cobre o vídeo e o de pausar fica na legenda */
+.tocar{position:absolute;left:50%;top:50%;z-index:3;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;display:none;place-items:center;cursor:pointer;background:var(--luz);color:#0b1a0f;box-shadow:0 10px 40px rgba(0,0,0,.45);transition:background .25s}
+.cena.parado .tocar{display:grid}
+.tocar:hover{background:var(--brilho)}
+.tocar svg{width:30px;height:30px;fill:currentColor}
+.pausar{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:transparent;color:var(--gelo);box-shadow:inset 0 0 0 1px var(--fio-forte);transition:box-shadow .25s,color .25s}
+.pausar:hover{box-shadow:inset 0 0 0 1px var(--luz);color:var(--brilho)}
+.pausar svg{width:16px;height:16px;fill:currentColor}
+.pausar .i-toca,.cena.parado .pausar .i-pausa{display:none}
+.cena.parado .pausar .i-toca{display:block}
+/* a tira: as 30 fotos do vídeo, na ordem. a da vez acende e a tira anda junto */
+.tira{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tira::-webkit-scrollbar{display:none}
+.tira button{flex:none;width:72px;aspect-ratio:3/2;border:0;padding:0;border-radius:3px;cursor:pointer;opacity:.42;
+  background:#0e1d15 url(/assets/zoom/tira.webp) calc(var(--i)*100%/29) 0/3000% 100% no-repeat;transition:opacity .3s,box-shadow .3s}
+.tira button:hover{opacity:.8}
+.tira button.on{opacity:1;box-shadow:0 0 0 2px var(--luz)}
+.cena figcaption{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--nevoa)}
+
+/* ============ PASSOS ============ */
+.passos{padding:clamp(40px,8vh,100px) var(--gutter) 0;max-width:1320px;margin:0 auto}
+.passos > header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(30px,6vh,60px)}
+.passos h2{font-size:clamp(30px,4.6vw,66px);max-width:12em}
+.trio{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px)}
+.trio li{display:flex;flex-direction:column;gap:12px}
+.print{position:relative;aspect-ratio:960/770;border-radius:14px;overflow:hidden;background:var(--fundo2);margin-bottom:8px}
+.print img{width:100%;height:100%;object-fit:cover}
+.print::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--fio);pointer-events:none}
+.trio h3{font-size:clamp(22px,2vw,28px);font-weight:800;font-stretch:126%;line-height:1.04}
+.trio .corpo{font-size:16px}
+.chamada{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(34px,6vh,60px)}
+.chamada p{font-size:15px;color:var(--nevoa)}
+
+/* ============ CAPÍTULOS ============ */
+.capitulos{padding:clamp(60px,12vh,140px) var(--gutter) 0;max-width:1320px;margin:0 auto}
+.cap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;padding:clamp(56px,10vh,120px) 0;position:relative}
+.cap::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--fio);transform-origin:0 50%;transform:scaleX(var(--f,1));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cap .texto{display:flex;flex-direction:column;gap:18px}
+.cap h3{font-size:clamp(26px,2.6vw,40px)}
+@supports (animation-timeline: view()){
+  .sda .cap::before{animation:fio linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+}
+@keyframes fio{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.demo{position:relative;aspect-ratio:1.6;border-radius:14px;background:var(--fundo2);box-shadow:inset 0 0 0 1px var(--fio);overflow:hidden}
+.demo *{animation-play-state:paused}
+.demo.ativo *{animation-play-state:running}
+.rot{position:absolute;font-size:12px;font-weight:600;color:var(--nevoa);letter-spacing:.01em}
+
+/* demo ninho: três fotos em zoom infinito, desenhadas ao vivo (a conta está no script) */
+.ninho canvas{position:absolute;top:9%;left:50%;height:75%;width:auto;aspect-ratio:4/5;transform:translateX(-50%);background:var(--faceta);box-shadow:0 0 0 1px var(--fio-forte)}
+.ninho .rot{bottom:5%;left:0;right:0;text-align:center}
+
+/* as duas demos de fila */
+.fila{position:absolute;left:11.5%;right:11.5%;display:flex;gap:3.9%}
+.fila .f{position:relative;flex:1;aspect-ratio:4/5}
+.fila img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fila b{position:absolute;left:0;right:0;top:calc(100% + 7px);text-align:center;font:600 12px/1 var(--txt);color:var(--nevoa)}
+
+/* demo volta: a fila acende foto por foto e a seta devolve pra primeira */
+.volta .fila{top:39%}
+.volta .f img{opacity:.45;animation:vez 6s infinite;animation-delay:calc(var(--i)*.7s)}
+.volta .f::after{content:"";position:absolute;inset:0;z-index:1;box-shadow:0 0 0 2px var(--luz);opacity:0;animation:vezfio 6s infinite;animation-delay:calc(var(--i)*.7s)}
+.volta .arco{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--brilho);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+.volta .arco .linha{stroke-dasharray:1.03;stroke-dashoffset:1.03;opacity:0;animation:arco 6s infinite}
+.volta .arco .ponta{opacity:0;animation:ponta 6s infinite}
+.volta .rot{bottom:6%;left:0;right:0;text-align:center}
+@keyframes vez{0%,2%{opacity:.45}6%,13%{opacity:1}19%,100%{opacity:.45}}
+@keyframes vezfio{0%,2%{opacity:0}6%,13%{opacity:1}19%,100%{opacity:0}}
+@keyframes arco{0%,56%{stroke-dashoffset:1.03;opacity:0}58%{stroke-dashoffset:1.03;opacity:1}76%,90%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ponta{0%,74%{opacity:0}78%,90%{opacity:1}98%,100%{opacity:0}}
+
+/* demo troca: a terceira sai e outra entra no lugar */
+.troca .fila{top:31%}
+.troca .sai{animation:sai 7s infinite cubic-bezier(.6,0,.2,1)}
+.troca .entra{opacity:0;animation:entra 7s infinite cubic-bezier(.6,0,.2,1)}
+.troca .x{position:absolute;right:-8px;top:-8px;z-index:2;width:20px;height:20px;border-radius:50%;background:var(--gelo);opacity:0;animation:xis 7s infinite}
+.troca .x::before,.troca .x::after{content:"";position:absolute;left:5px;right:5px;top:9px;height:2px;border-radius:1px;background:#0b1a0f;transform:rotate(45deg)}
+.troca .x::after{transform:rotate(-45deg)}
+.troca .vaga::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(214,232,162,.7),inset 0 1px 0 rgba(246,250,240,.5),0 0 0 1px rgba(157,179,76,.18);opacity:0;animation:pousa 7s infinite}
+.troca .rot{bottom:9%;left:0;right:0;text-align:center}
+@keyframes sai{0%,22%{transform:none;opacity:1}38%,88%{transform:translateY(70%) rotate(7deg);opacity:0}96%,100%{transform:none;opacity:1}}
+@keyframes entra{0%,40%{transform:translateY(-80%);opacity:0}56%,88%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes xis{0%,8%{opacity:0;transform:scale(.6)}13%,22%{opacity:1;transform:scale(1)}28%,100%{opacity:0;transform:scale(1)}}
+@keyframes pousa{0%,52%{opacity:0}58%{opacity:.85}80%{opacity:.18}90%,100%{opacity:0}}
+
+/* demo mesa: o vídeo sai da mesa e entra no slide (a mesma da página do Carrossel) */
+.mesa .lamina{position:absolute;top:16%;width:20%;aspect-ratio:4/5;left:calc(20% + var(--i)*20.5%);background:rgba(230,239,234,.075);box-shadow:inset 0 0 0 1px rgba(230,239,234,.16)}
+.mesa .lamina img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mesa .lamina::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(214,232,162,.7),inset 0 1px 0 rgba(246,250,240,.5),0 0 0 1px rgba(157,179,76,.18);opacity:0}
+.mesa .l1::after{animation:acende 6s infinite}
+.mesa .item{position:absolute;width:15%;aspect-ratio:4/5;height:auto;border-radius:2px;object-fit:cover;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.mesa .ia{left:6%;top:63%;z-index:2;transform:rotate(-7deg);animation:arrasta 6s infinite cubic-bezier(.6,0,.2,1)}
+.mesa .ib{left:78%;top:58%;transform:rotate(5deg)}
+.mesa .ic{left:24%;top:72%;width:12%;transform:rotate(3deg)}
+.mesa .l2 b{position:absolute;left:12%;right:12%;top:74%;height:7%;background:rgba(246,250,240,.9);border-radius:1px}
+@keyframes arrasta{
+  0%,12%{transform:translate(0,0) rotate(-7deg)}
+  42%,80%{transform:translate(247%,-140%) rotate(0deg) scale(1.333)}
+  92%,100%{transform:translate(0,0) rotate(-7deg);opacity:1}
+}
+@keyframes acende{0%,41%{opacity:0}46%{opacity:.85;animation-timing-function:cubic-bezier(.3,0,.2,1)}78%{opacity:.18}90%,100%{opacity:0}}
+
+/* ============ FORMATOS E AJUSTES ============ */
+.resto{padding:clamp(56px,10vh,120px) var(--gutter);max-width:1320px;margin:0 auto;border-top:1px solid var(--fio)}
+.resto h3{font-size:clamp(26px,3vw,42px);max-width:14em}
+.formatos{display:flex;align-items:flex-end;gap:clamp(18px,4vw,56px);margin:44px 0 56px;flex-wrap:wrap}
+.formato{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.formato .forma{position:relative;overflow:hidden;height:auto;width:var(--w);aspect-ratio:var(--r);box-shadow:inset 0 0 0 1px rgba(196,224,209,.16),inset 0 1px 0 rgba(236,244,230,.2);background:linear-gradient(160deg,rgba(236,244,230,.06),rgba(236,244,230,0) 45%),linear-gradient(180deg,#10211a,#0a1610)}
+.formato .forma img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.formato .forma::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(236,244,230,.1),inset 0 1px 0 rgba(236,244,230,.28);pointer-events:none}
+.formato b{font-family:var(--tit);font-stretch:130%;font-weight:800;font-size:20px}
+.formato span{font-size:13px;color:var(--nevoa);margin-top:-8px}
+.lista{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--fio)}
+.lista li{padding:22px 24px 22px 0;border-bottom:1px solid var(--fio);display:flex;flex-direction:column;gap:6px}
+.lista li:nth-child(odd){border-right:1px solid var(--fio)}
+.lista li:nth-child(even){padding-left:24px}
+.lista strong{font-weight:650;font-size:18px}
+.lista span{color:var(--nevoa);font-size:15px}
+
+/* ============ GRÁTIS x COMPLETO ============ */
+.planos{padding:clamp(70px,12vh,150px) var(--gutter);max-width:1320px;margin:0 auto}
+.planos > header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(36px,6vh,64px)}
+.planos h2{font-size:clamp(32px,5vw,72px);max-width:12em}
+.dupla{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--fio-forte);border-bottom:1px solid var(--fio-forte)}
+.plano{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:22px;position:relative}
+.plano + .plano{border-left:1px solid var(--fio-forte)}
+.plano.pro{background:linear-gradient(180deg,#0d1c14,var(--abismo));overflow:hidden;isolation:isolate}
+.plano.pro::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,rgba(214,232,162,0),rgba(214,232,162,.55) 50%,rgba(214,232,162,0));transform:translateX(calc(var(--px,0)*18%));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.plano.pro::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:200%;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(104deg,rgba(214,232,162,0) 30%,rgba(214,232,162,.025) 42%,rgba(226,238,214,.06) 50%,rgba(214,232,162,.025) 58%,rgba(214,232,162,0) 70%);
+  transform:translateX(calc(var(--px,0)*14%));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.plano .topo-p{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.plano h3{font-size:clamp(30px,3.6vw,52px)}
+.plano .estado{font-size:13px;font-weight:600;color:var(--nevoa);white-space:nowrap}
+.plano.pro .estado{color:var(--brilho)}
+.plano ul{list-style:none;display:flex;flex-direction:column}
+.plano li{padding:12px 0;border-top:1px solid var(--fio);display:flex;gap:12px;align-items:baseline}
+.plano li::before{content:"";flex:none;width:8px;height:10px;background:var(--luz);transform:translateY(1px)}
+.plano.gratis li::before{background:transparent;box-shadow:inset 0 0 0 1px var(--luz)}
+.plano .nota{font-size:15px;color:var(--nevoa)}
+.plano .pilula{align-self:flex-start;margin-top:auto}
+
+/* ============ DÚVIDAS ============ */
+.duvidas{padding:clamp(70px,12vh,150px) var(--gutter);max-width:1320px;margin:0 auto}
+.duvidas > header{display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(28px,5vh,52px)}
+.duvidas h2{font-size:clamp(32px,5vw,72px);max-width:12em}
+.duvidas details{border-top:1px solid var(--fio-forte)}
+.duvidas details:last-of-type{border-bottom:1px solid var(--fio-forte)}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;font:650 clamp(17px,1.6vw,21px)/1.3 var(--txt);color:var(--gelo)}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"+";flex:none;font:500 26px/1 var(--txt);color:var(--luz);transition:transform .3s}
+.duvidas details[open] summary::after{transform:rotate(45deg)}
+.duvidas summary:hover{color:var(--brilho)}
+.duvidas details p{padding:0 0 26px;max-width:46em;color:var(--nevoa)}
+
+/* ============ QUEM FAZ ============ */
+.quem{padding:clamp(70px,12vh,140px) var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;position:relative;overflow:hidden}
+.quem .logo-grande{width:min(88vw,760px);color:var(--luz)}
+.quem h2{font-size:clamp(26px,3.6vw,48px);max-width:15em}
+.quem .corpo{text-align:center}
+.quem .contato{font-size:15px;color:var(--nevoa)}
+.quem .contato a{color:var(--gelo);text-decoration-color:var(--luz);text-underline-offset:4px}
+
+footer{border-top:1px solid var(--fio);padding:28px var(--gutter) calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px;color:var(--nevoa)}
+footer .legal{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer a{color:var(--nevoa);text-underline-offset:3px}
+footer a:hover{color:var(--gelo)}
+
+/* ============ CELULAR ============ */
+@media (max-width:820px){
+  .nav .direita a.txt{display:none}
+  .tit{font-stretch:122%}
+  .abre h1{font-size:31px;font-stretch:116%}
+  .abre{gap:18px}
+  .topo{padding-left:16px;padding-right:16px}
+  .tira button{width:60px}
+  .cena figcaption{justify-content:flex-start;line-height:1.4}
+  .trio{grid-template-columns:1fr;gap:40px}
+  .cap{grid-template-columns:1fr;gap:28px}
+  .cap .demo{order:2}
+  .dupla{grid-template-columns:1fr}
+  .plano + .plano{border-left:0;border-top:1px solid var(--fio-forte)}
+  .lista{grid-template-columns:1fr}
+  .lista li:nth-child(odd){border-right:0}
+  .lista li:nth-child(even){padding-left:0}
+  .formato b{font-size:16px}
+  .fila b{font-size:11px}
+}
+
+/* ============ MOVIMENTO REDUZIDO ============ */
+@media (prefers-reduced-motion: reduce){
+  .tela{transform:none!important}
+  .tela::after{display:none}
+  .tira{scroll-behavior:auto}
+  .cap::before{animation:none!important;transform:none!important}
+  .demo *{animation:none!important}
+  .volta .f img{opacity:1}
+  .volta .arco .linha{stroke-dashoffset:0;opacity:1}
+  .volta .arco .ponta{opacity:1}
+  .troca .sai{opacity:0}
+  .troca .entra{opacity:1}
+  .mesa .ia{transform:translate(247%,-140%) scale(1.333)}
+  .mesa .l1::after{opacity:.55}
+  .pilula,.pilula svg,.tocar,.pausar,.tira button{transition:none}
+  .plano.pro::before,.plano.pro::after{transition:none}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://quadrotec.com.br/zoom-infinito/#pagina",
+   "url": "https://quadrotec.com.br/zoom-infinito/",
+   "name": "Zoom infinito com as suas fotos · Quadro Carrossel",
+   "description": "Escolhe as fotos, coloca na ordem e o Quadro monta o vídeo de zoom infinito: cada foto encolhe e vira miniatura dentro da próxima, em loop.",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://quadrotec.com.br/#site"
+   },
+   "about": {
+    "@id": "https://quadrotec.com.br/carrossel/#app"
+   },
+   "primaryImageOfPage": "https://quadrotec.com.br/assets/zoom/og-zoom-infinito.jpg",
+   "dateModified": "2026-12-23"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Quadro Tec",
+     "item": "https://quadrotec.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Quadro Carrossel",
+     "item": "https://quadrotec.com.br/carrossel/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Zoom infinito",
+     "item": "https://quadrotec.com.br/zoom-infinito/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://quadrotec.com.br/zoom-infinito/#duvidas",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "O que é o zoom infinito?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É um vídeo em que cada foto encolhe até virar miniatura dentro da próxima, e assim por diante. Em loop, a última foto mora dentro da primeira e o vídeo dá a volta sem corte."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Precisa saber editar vídeo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Você escolhe as fotos e a ordem, e o Quadro calcula o zoom inteiro. Não tem keyframe nem linha do tempo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funciona no celular?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A conta você cria pelo celular. O vídeo é montado no navegador do computador, que é onde o Quadro Carrossel roda."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O zoom infinito é grátis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Montar e assistir é livre. Na conta grátis você baixa 1 zoom infinito em MP4 e usa 1 por carrossel de até 3 slides. Pra fazer mais tem o Quadro completo, por semana ou por mês, sem fidelidade."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quantas fotos eu preciso?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No mínimo 2. O vídeo do topo desta página tem 30."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Em que formato o vídeo sai?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MP4, com 1080 no lado menor e 30 quadros por segundo. Você escolhe entre 9:16, 4:5, 1:1, 16:9 ou o formato do slide em que ele vai entrar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O vídeo sai com música?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não, o arquivo sai sem som. A música você escolhe no Instagram, na hora de postar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dá pra mudar depois de pronto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dá. O zoom infinito que está no carrossel reabre com as fotos, a ordem e os pousos no lugar. Você troca o que precisa e grava de novo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Minhas fotos vão pra algum servidor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. O vídeo é montado no seu navegador, e as fotos ficam no seu computador."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quem faz o Quadro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Quadro Tec, empresa de software de São Paulo criada em 2026 por Gabriel Cabral e Felipe Gabriel."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="q" d="M106.64 139.82 135.24 124.02 108.99 88.66 78.99 102.62ZM71.13 113.76Q106.35 113.76 122.04 99.62Q137.73 85.48 137.73 56.91Q137.73 28.23 122.04 14.12Q106.35 0 71.13 0Q35.91 0 20.28 14.06Q4.64 28.12 4.64 56.91Q4.64 85.48 20.33 99.62Q36.02 113.76 71.13 113.76ZM71.13 86.97Q59.29 86.97 52.14 81.81Q45 76.66 45 56.91Q45 36.76 52.14 31.78Q59.29 26.79 71.13 26.79Q83.08 26.79 90.23 31.78Q97.37 36.76 97.37 56.91Q97.37 76.66 90.23 81.81Q83.08 86.97 71.13 86.97ZM213.87 113.22Q246.02 113.22 261.8 102.94Q277.57 92.65 277.57 68.4V1.1H237.1V64.54Q237.1 76.21 231.86 81.32Q226.62 86.43 213.87 86.43Q201.12 86.43 195.88 81.26Q190.64 76.1 190.64 64.54V1.1H150.17V68.4Q150.17 92.65 165.94 102.94Q181.71 113.22 213.87 113.22ZM281.94 112.67H323.76L331.02 89.4H372.34L379.5 112.67H421.31L379.37 0.99H323.88ZM338.89 63.69 351.59 23.26H351.88L364.58 63.69ZM433.4 112.67H507.82Q534.26 112.67 546.35 99.74Q558.44 86.81 558.44 56.8Q558.44 26.79 546.4 13.95Q534.37 1.1 507.82 1.1H433.4ZM473.82 85.88V27.89H497.36Q508.03 27.89 513.03 32.46Q518.02 37.02 518.02 56.8Q518.02 76.64 513.03 81.26Q508.03 85.88 497.36 85.88ZM571.34 112.67H611.87V73.01H651.02Q673.18 73.01 682.53 63.4Q691.88 53.79 691.88 37.66Q691.88 21.31 683.07 11.21Q674.26 1.1 653.11 1.1H571.34ZM650.65 112.67H695.16L659.43 60.15L619 61.02ZM611.87 48.55V27.89H640.24Q646.3 27.89 648.82 30.39Q651.35 32.88 651.35 38.31Q651.35 43.62 648.88 46.09Q646.4 48.55 640.24 48.55ZM768.4 113.76Q803.63 113.76 819.31 98.9Q835 84.03 835 56.91Q835 29.68 819.31 14.84Q803.63 0 768.4 0Q733.18 0 717.55 14.79Q701.92 29.57 701.92 56.91Q701.92 84.03 717.6 98.9Q733.29 113.76 768.4 113.76ZM768.4 86.97Q756.56 86.97 749.42 81.81Q742.27 76.66 742.27 56.91Q742.27 36.76 749.42 31.78Q756.56 26.79 768.4 26.79Q780.35 26.79 787.5 31.78Q794.64 36.76 794.64 56.91Q794.64 76.66 787.5 81.81Q780.35 86.97 768.4 86.97Z"/>
+    <clipPath id="lam5"><rect x="0" y="-6" width="155.7" height="151.82"/><rect x="171.08" y="-6" width="155.7" height="151.82"/><rect x="342.15" y="-6" width="155.7" height="151.82"/><rect x="513.23" y="-6" width="155.7" height="151.82"/><rect x="684.3" y="-6" width="155.7" height="151.82"/></clipPath>
+    <symbol id="seta" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="principal">
+  <a href="/carrossel/" aria-label="Quadro Carrossel, página do editor"><svg class="logo" viewBox="-6 -6 852 151.8" role="img" aria-label="Quadro Carrossel"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg></a>
+  <div class="direita">
+    <a class="txt" href="#passos">como funciona</a>
+    <a class="txt" href="#recursos">por dentro</a>
+    <a class="txt" href="#planos">grátis</a>
+    <a class="txt" href="#duvidas">dúvidas</a>
+    <a class="txt" href="/carrossel/">Quadro Carrossel</a>
+    <a class="pilula peq" href="https://quadro-carrossel-app.web.app">Criar conta grátis</a>
+  </div>
+</nav>
+
+<main id="topo">
+
+<!-- TOPO: o vídeo de verdade, feito no Quadro, com a tira das 30 fotos -->
+<section class="topo" aria-labelledby="t-topo">
+  <div class="abre">
+    <span class="olho">zoom infinito, no Quadro Carrossel</span>
+    <h1 class="tit" id="t-topo">O zoom infinito da trend, com as suas fotos.</h1>
+    <p class="corpo">Escolhe as fotos e coloca na ordem. O Quadro monta o vídeo sozinho: cada foto encolhe e vira miniatura dentro da próxima, em loop.</p>
+    <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+    <p class="aviso"><svg viewBox="0 0 30 18" aria-hidden="true"><rect x=".75" y="3.75" width="7.5" height="13.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="12.75" y=".75" width="16.5" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 17.25h21" stroke="currentColor" stroke-width="1.5"/></svg>A conta você cria pelo celular. O vídeo você monta no computador.</p>
+  </div>
+
+  <figure class="cena parado">
+    <div class="moldura">
+      <div class="tela">
+        <video id="zoom" muted loop playsinline preload="none" poster="/assets/zoom/capa.webp" width="1080" height="720" aria-label="Vídeo de zoom infinito feito no Quadro Carrossel: trinta fotos de rua, praia e shows, cada uma encolhendo até virar miniatura dentro da próxima."></video>
+        <button class="tocar" type="button" aria-label="tocar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+    </div>
+    <div class="tira" role="group" aria-label="As 30 fotos do vídeo, na ordem"></div>
+    <figcaption><button class="pausar" type="button" aria-label="tocar o vídeo"><svg class="i-toca" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><span>30 fotos, 49 segundos, feito no Quadro. Escolhe uma miniatura pra pular pra ela.</span></figcaption>
+  </figure>
+</section>
+
+<!-- PASSOS: as telas de verdade -->
+<section class="passos" id="passos" aria-labelledby="t-passos">
+  <header>
+    <span class="olho">como funciona</span>
+    <h2 class="tit" id="t-passos">Três passos e o vídeo está pronto.</h2>
+  </header>
+  <ol class="trio">
+    <li>
+      <div class="print"><img src="/assets/zoom/passo-fotos.webp" width="960" height="770" alt="Gaveta do zoom infinito no Quadro: cinco fotos marcadas com os números de 1 a 5 e o botão montar com 5 fotos." loading="lazy" decoding="async"></div>
+      <span class="olho">passo 1</span>
+      <h3 class="tit">Escolhe as fotos</h3>
+      <p class="corpo">Abre um carrossel, clica em zoom infinito na barra da esquerda e marca as fotos. A ordem dos cliques é a ordem do vídeo.</p>
+    </li>
+    <li>
+      <div class="print"><img src="/assets/zoom/passo-pouso.webp" width="960" height="770" alt="Janela do zoom infinito: uma foto aberta com a miniatura da foto anterior sendo arrastada pra outro canto, e a tira de fotos embaixo." loading="lazy" decoding="async"></div>
+      <span class="olho">passo 2</span>
+      <h3 class="tit">Ajusta o pouso</h3>
+      <p class="corpo">Clica numa foto da tira e arrasta a miniatura pro lugar onde a foto anterior vai aparecer. Se não mexer, o Quadro escolhe a área mais calma.</p>
+    </li>
+    <li>
+      <div class="print"><img src="/assets/zoom/passo-leva.webp" width="960" height="770" alt="Rodapé da janela do zoom infinito com os botões baixar e usar no quadro, e o botão exportar do carrossel." loading="lazy" decoding="async"></div>
+      <span class="olho">passo 3</span>
+      <h3 class="tit">Leva o vídeo</h3>
+      <p class="corpo">Usar no quadro põe o zoom infinito num slide do carrossel. Baixar entrega o MP4 pronto pra postar.</p>
+    </li>
+  </ol>
+  <div class="chamada">
+    <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+    <p>O primeiro vídeo você faz e leva sem pagar nada.</p>
+  </div>
+</section>
+
+<!-- CAPÍTULOS -->
+<section class="capitulos" id="recursos" aria-label="Por dentro do zoom infinito">
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">sem keyframe</span>
+      <h3 class="tit">A conta do zoom é com o Quadro.</h3>
+      <p class="corpo">No editor de vídeo, esse efeito é ajustar escala e posição foto por foto. Aqui você só cuida da ordem. O vídeo inteiro segue uma regra: cada foto mora dentro da próxima. Mudou a ordem ou o tempo, ele se refaz na hora.</p>
+    </div>
+    <div class="demo ninho" role="img" aria-label="Três fotos em zoom infinito: cada uma encolhe e vira miniatura dentro da próxima, e a volta não tem corte." data-fotos="/assets/img/barkatu-1.webp /assets/img/cacau-1.webp /assets/img/barkatu-5.webp">
+      <canvas width="480" height="600"></canvas>
+      <span class="rot">3 fotos · cada uma mora dentro da próxima</span>
+    </div>
+  </article>
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">em loop</span>
+      <h3 class="tit">A última foto mora dentro da primeira.</h3>
+      <p class="corpo">Por isso o vídeo dá a volta sem corte e pode ficar rodando no post. Se preferir, ele sai em uma passada só.</p>
+    </div>
+    <div class="demo volta" role="img" aria-label="Cinco fotos em fila acendem uma depois da outra, e uma seta leva da última de volta pra primeira.">
+      <svg class="arco" viewBox="0 0 160 100" aria-hidden="true"><path class="linha" pathLength="1" d="M131.2 35 C131.2 5 28.8 5 28.8 35"/><path class="ponta" d="M24.6 29.4l4.2 6.4 4.2-6.4"/></svg>
+      <div class="fila">
+        <span class="f" style="--i:0"><img src="/assets/img/cacau-1.webp" width="576" height="720" alt="" loading="lazy" decoding="async"><b>1</b></span>
+        <span class="f" style="--i:1"><img src="/assets/img/cacau-2.webp" width="576" height="720" alt="" loading="lazy" decoding="async"><b>2</b></span>
+        <span class="f" style="--i:2"><img src="/assets/img/cacau-3.webp" width="576" height="720" alt="" loading="lazy" decoding="async"><b>3</b></span>
+        <span class="f" style="--i:3"><img src="/assets/img/cacau-4.webp" width="576" height="720" alt="" loading="lazy" decoding="async"><b>4</b></span>
+        <span class="f" style="--i:4"><img src="/assets/img/cacau-5.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b>5</b></span>
+      </div>
+      <span class="rot">da 5 volta pra 1, sem corte</span>
+    </div>
+  </article>
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">editar depois</span>
+      <h3 class="tit">Reabre, troca a foto e grava de novo.</h3>
+      <p class="corpo">Se o cliente pedir pra tirar uma foto, você não começa do zero. Quando o vídeo vai pro carrossel, o Quadro guarda junto as fotos, a ordem e cada pouso. O vídeo novo entra no lugar do antigo, e o antigo continua guardado.</p>
+    </div>
+    <div class="demo troca" role="img" aria-label="Numa fila de cinco fotos, a terceira sai e outra entra no lugar dela.">
+      <div class="fila">
+        <span class="f"><img src="/assets/img/nozoe-1.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b>1</b></span>
+        <span class="f"><img src="/assets/img/nozoe-2.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b>2</b></span>
+        <span class="f vaga"><img class="sai" src="/assets/img/nozoe-3.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><img class="entra" src="/assets/img/barkatu-2.webp" width="576" height="720" alt="" loading="lazy" decoding="async"><i class="x"></i><b>3</b></span>
+        <span class="f"><img src="/assets/img/nozoe-4.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b>4</b></span>
+        <span class="f"><img src="/assets/img/nozoe-5.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b>5</b></span>
+      </div>
+      <span class="rot">tira uma, põe outra · o vídeo se refaz</span>
+    </div>
+  </article>
+
+  <article class="cap">
+    <div class="texto">
+      <span class="olho">no carrossel</span>
+      <h3 class="tit">O vídeo já nasce dentro do carrossel.</h3>
+      <p class="corpo">O zoom infinito é uma das ferramentas do Quadro Carrossel. Ele entra no slide do lado das fotos e do texto, e você exporta o carrossel inteiro fatiado, na ordem de postar.</p>
+    </div>
+    <div class="demo mesa" role="img" aria-label="O vídeo do zoom infinito sai da mesa e entra no slide do meio, que acende.">
+      <div class="lamina l0" style="--i:0"><img src="/assets/img/barkatu-6.webp" width="480" height="600" alt="" loading="lazy" decoding="async"></div>
+      <div class="lamina l1" style="--i:1"></div>
+      <div class="lamina l2" style="--i:2"><img src="/assets/img/cacau-5.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><b></b></div>
+      <img class="item ic" src="/assets/img/cacau-6.webp" width="384" height="480" alt="" loading="lazy" decoding="async">
+      <img class="item ib" src="/assets/img/cacau-7.webp" width="384" height="480" alt="" loading="lazy" decoding="async">
+      <img class="item ia" src="/assets/zoom/quadro.webp" width="1080" height="720" alt="" loading="lazy" decoding="async">
+      <span class="rot" style="left:4.5%;top:53%">zoom infinito</span>
+      <span class="rot" style="left:20%;top:7%">slides</span>
+    </div>
+  </article>
+</section>
+
+<section class="resto" aria-labelledby="t-resto">
+  <h3 class="tit" id="t-resto">Os ajustes que mudam o jeito do vídeo.</h3>
+  <div class="formatos">
+    <div class="formato"><div class="forma" style="--w:clamp(42px,6.4vw,84px);--r:9/16"><img src="/assets/img/cacau-4.webp" width="576" height="720" alt="" loading="lazy" decoding="async"></div><b>9:16</b><span>reels</span></div>
+    <div class="formato"><div class="forma" style="--w:clamp(52px,8vw,106px);--r:4/5"><img src="/assets/img/nozoe-3.webp" width="480" height="600" alt="" loading="lazy" decoding="async"></div><b>4:5</b><span>retrato</span></div>
+    <div class="formato"><div class="forma" style="--w:clamp(58px,9vw,120px);--r:1/1"><img src="/assets/img/barkatu-2.webp" width="576" height="720" alt="" loading="lazy" decoding="async"></div><b>1:1</b><span>quadrado</span></div>
+    <div class="formato"><div class="forma" style="--w:clamp(92px,14vw,188px);--r:16/9"><img src="/assets/img/nozoe-pano.webp" width="1500" height="625" alt="" loading="lazy" decoding="async"></div><b>16:9</b><span>deitado</span></div>
+  </div>
+  <ul class="lista">
+    <li><strong>Afastar ou mergulhar</strong><span>A câmera sai de dentro da foto ou entra nela.</span></li>
+    <li><strong>Tempo por foto</strong><span>De meio segundo a 4 segundos em cada uma.</span></li>
+    <li><strong>Tamanho da miniatura</strong><span>De 12% a 40% do quadro.</span></li>
+    <li><strong>Movimento</strong><span>Fluido, com respiro ou contínuo. Tem stop motion também, de 4 a 15 quadros por segundo.</span></li>
+    <li><strong>Foto de câmera continua nítida</strong><span>Quando a foto aparece ampliada, o Quadro usa o arquivo original. Não vira borrão.</span></li>
+    <li><strong>O material fica com você</strong><span>O vídeo é montado no navegador. Suas fotos ficam no seu computador.</span></li>
+  </ul>
+  <div class="chamada">
+    <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+    <p>Roda no navegador do computador, sem instalar nada.</p>
+  </div>
+</section>
+
+<section class="planos" id="planos" aria-labelledby="t-planos">
+  <header>
+    <span class="olho">grátis e completo</span>
+    <h2 class="tit" id="t-planos">O primeiro você faz e leva de graça.</h2>
+  </header>
+  <div class="dupla">
+    <div class="plano gratis">
+      <div class="topo-p"><h3 class="tit">Grátis</h3><span class="estado">já funciona</span></div>
+      <ul>
+        <li>Monta e assiste quantos quiser</li>
+        <li>Baixa 1 zoom infinito em MP4</li>
+        <li>Usa 1 zoom infinito por carrossel de até 3 slides</li>
+        <li>Roda no navegador, sem instalar</li>
+      </ul>
+      <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+    </div>
+    <div class="plano pro">
+      <div class="topo-p"><h3 class="tit">Completo</h3><span class="estado">quando quiser mais</span></div>
+      <ul>
+        <li>Zoom infinito sem limite</li>
+        <li>Carrossel completo, com vídeo</li>
+        <li>Roleta de fotos, gif 3D e fotossequência</li>
+        <li>Stories em sequência</li>
+        <li>Por semana ou por mês, sem fidelidade</li>
+      </ul>
+      <p class="nota">Você libera de dentro do app, na hora em que precisar. Antes disso, a conta grátis já entrega o vídeo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+  <header>
+    <span class="olho">dúvidas</span>
+    <h2 class="tit" id="t-duvidas">Perguntas que sempre chegam.</h2>
+  </header>
+  <details>
+    <summary>O que é o zoom infinito?</summary>
+    <p>É um vídeo em que cada foto encolhe até virar miniatura dentro da próxima, e assim por diante. Em loop, a última foto mora dentro da primeira e o vídeo dá a volta sem corte.</p>
+  </details>
+  <details>
+    <summary>Precisa saber editar vídeo?</summary>
+    <p>Não. Você escolhe as fotos e a ordem, e o Quadro calcula o zoom inteiro. Não tem keyframe nem linha do tempo.</p>
+  </details>
+  <details>
+    <summary>Funciona no celular?</summary>
+    <p>A conta você cria pelo celular. O vídeo é montado no navegador do computador, que é onde o Quadro Carrossel roda.</p>
+  </details>
+  <details>
+    <summary>O zoom infinito é grátis?</summary>
+    <p>Montar e assistir é livre. Na conta grátis você baixa 1 zoom infinito em MP4 e usa 1 por carrossel de até 3 slides. Pra fazer mais tem o Quadro completo, por semana ou por mês, sem fidelidade.</p>
+  </details>
+  <details>
+    <summary>Quantas fotos eu preciso?</summary>
+    <p>No mínimo 2. O vídeo do topo desta página tem 30.</p>
+  </details>
+  <details>
+    <summary>Em que formato o vídeo sai?</summary>
+    <p>MP4, com 1080 no lado menor e 30 quadros por segundo. Você escolhe entre 9:16, 4:5, 1:1, 16:9 ou o formato do slide em que ele vai entrar.</p>
+  </details>
+  <details>
+    <summary>O vídeo sai com música?</summary>
+    <p>Não, o arquivo sai sem som. A música você escolhe no Instagram, na hora de postar.</p>
+  </details>
+  <details>
+    <summary>Dá pra mudar depois de pronto?</summary>
+    <p>Dá. O zoom infinito que está no carrossel reabre com as fotos, a ordem e os pousos no lugar. Você troca o que precisa e grava de novo.</p>
+  </details>
+  <details>
+    <summary>Minhas fotos vão pra algum servidor?</summary>
+    <p>Não. O vídeo é montado no seu navegador, e as fotos ficam no seu computador.</p>
+  </details>
+  <details>
+    <summary>Quem faz o Quadro?</summary>
+    <p>A Quadro Tec, empresa de software de São Paulo criada em 2026 por Gabriel Cabral e Felipe Gabriel.</p>
+  </details>
+</section>
+
+<section class="quem" aria-labelledby="t-quem">
+  <svg class="logo-grande" viewBox="-6 -6 852 151.8" aria-hidden="true"><use href="#q" clip-path="url(#lam5)" fill="currentColor"/></svg>
+  <h2 class="tit" id="t-quem">Faz o seu e conta pra gente o que achou.</h2>
+  <p class="corpo">A gente trabalha com foto e vídeo e fez o app que queria usar. O zoom infinito é uma das ferramentas do Quadro Carrossel, feito em São Paulo pela Quadro Tec.</p>
+  <a class="pilula" href="https://quadro-carrossel-app.web.app">Criar minha conta grátis <svg><use href="#seta"/></svg></a>
+  <p class="contato"><a href="/carrossel/">Conhecer o Quadro Carrossel</a> · Fala com a gente: <a href="mailto:contato@quadrotec.com.br">contato@quadrotec.com.br</a></p>
+</section>
+
+</main>
+
+<footer>
+  <span>QUADRO TEC LTDA · CNPJ 69.126.339/0001-35 · São Paulo, SP</span>
+  <span class="legal"><a href="https://quadro-carrossel-app.web.app/termos">termos de uso</a><a href="https://quadro-carrossel-app.web.app/privacidade">privacidade</a></span>
+</footer>
+
+<script>
+(function(){
+  var raiz = document.documentElement;
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)');
+  var temSDA = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (temSDA) raiz.classList.add('sda');
+
+  var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var suave = function(t){ return t * t * (3 - 2 * t); };
+
+  /* ---- topo: o vídeo e a tira das 30 fotos ---- */
+  var N = 30, DURACAO = 49.2;
+  var cena = document.querySelector('.cena');
+  var moldura = cena.querySelector('.moldura');
+  var v = document.getElementById('zoom');
+  var botao = cena.querySelector('.tocar'), pausar = cena.querySelector('.pausar');
+  var tira = cena.querySelector('.tira');
+  var minis = [], atual = -1, naMao = false, mexeuNaTira = 0, naTela = false;
+
+  for (var i = 0; i < N; i++){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.style.setProperty('--i', i);
+    b.setAttribute('aria-label', 'ir pra foto ' + (i + 1) + ' de ' + N);
+    b.dataset.k = i;
+    tira.appendChild(b);
+    minis.push(b);
+  }
+  function passo(){ return (isFinite(v.duration) && v.duration > 0 ? v.duration : DURACAO) / N; }
+  // o arquivo só é pedido quando vai tocar: 720 no celular, 960 no computador
+  function fonte(){
+    if (v.getAttribute('src')) return;
+    v.src = '/assets/zoom/zoom-infinito-' + (matchMedia('(min-width: 821px)').matches ? 960 : 720) + '.mp4';
+  }
+  function pintarBotao(){
+    var parado = v.paused;
+    cena.classList.toggle('parado', parado);
+    pausar.setAttribute('aria-label', parado ? 'tocar o vídeo' : 'pausar o vídeo');
+  }
+  function tocar(){
+    fonte();
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){ pintarBotao(); });
+  }
+  function marcar(salto){
+    var k = Math.floor(v.currentTime / passo()) % N;
+    if (k === atual) return;
+    var deuAVolta = atual > -1 && k < atual;
+    if (atual > -1) minis[atual].classList.remove('on');
+    atual = k;
+    minis[k].classList.add('on');
+    if (Date.now() - mexeuNaTira < 4000) return;
+    var alvo = minis[k].offsetLeft - (tira.clientWidth - minis[k].offsetWidth) / 2;
+    tira.scrollTo({ left: alvo, behavior: (salto || deuAVolta || reduz.matches) ? 'auto' : 'smooth' });
+  }
+  v.addEventListener('timeupdate', function(){ marcar(); });
+  v.addEventListener('play', pintarBotao);
+  v.addEventListener('pause', pintarBotao);
+  function alternar(){
+    if (v.paused){ naMao = false; tocar(); } else { naMao = true; v.pause(); }
+  }
+  [botao, pausar, v].forEach(function(el){ el.addEventListener('click', alternar); });
+  tira.addEventListener('click', function(e){
+    var m = e.target.closest ? e.target.closest('button') : null;
+    if (!m) return;
+    var t = (+m.dataset.k + 0.5) * passo();
+    fonte();
+    if (v.readyState >= 1){ v.currentTime = t; }
+    else {
+      v.addEventListener('loadedmetadata', function(){ v.currentTime = (+m.dataset.k + 0.5) * passo(); }, { once: true });
+      v.load();
+    }
+    mexeuNaTira = 0;
+    if (!naMao && !reduz.matches) tocar();
+  });
+  ['pointerdown', 'wheel', 'touchstart'].forEach(function(n){
+    tira.addEventListener(n, function(){ mexeuNaTira = Date.now(); }, { passive: true });
+  });
+  marcar(true);
+  // toca sozinho só enquanto aparece, e nunca pra quem pediu menos movimento
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      naTela = es[0].isIntersecting;
+      if (naTela){ if (!naMao && !reduz.matches) tocar(); }
+      else if (!v.paused) v.pause();
+    }, { threshold: 0.1 }).observe(moldura);
+  } else if (!reduz.matches) tocar();
+
+  /* ---- o quadro se endireita com a rolagem ---- */
+  var ultimoT = -1;
+  function endireita(){
+    var r = moldura.getBoundingClientRect(), vh = innerHeight;
+    var t = reduz.matches ? 1 : suave(clamp((vh * 0.82 - r.top) / (vh * 0.46)));
+    if (Math.abs(t - ultimoT) < 0.002) return;
+    ultimoT = t;
+    cena.style.setProperty('--t', t.toFixed(3));
+  }
+  var pedido = false;
+  function quadro(){ pedido = false; endireita(); }
+  function pedir(){ if (!pedido){ pedido = true; requestAnimationFrame(quadro); } }
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', function(){ ultimoT = -1; pedir(); });
+  if (reduz.addEventListener) reduz.addEventListener('change', function(){ ultimoT = -1; pedir(); if (reduz.matches) v.pause(); });
+  endireita();
+
+  /* ---- demo ninho: a mesma conta do app, com três fotos ----
+     a foto de dentro ocupa um retângulo de tamanho S num canto da foto de fora,
+     e a câmera afasta com z = S^(u-1). em u=0 a de dentro enche o quadro; em
+     u=1 quem enche é a de fora. os índices dão a volta, então o loop não tem corte. */
+  var ninho = document.querySelector('.ninho');
+  var tela = ninho && ninho.querySelector('canvas');
+  var Ninho = null;
+  if (tela && tela.getContext){
+    var ctx = tela.getContext('2d');
+    var S = 0.36, VAI = 1900, PARA = 650, VOLTA = VAI + PARA;
+    // onde a foto anterior pousa dentro de cada uma (canto de cima à esquerda, em fração do quadro)
+    var POUSO = [{ x: 0.08, y: 0.07 }, { x: 0.56, y: 0.08 }, { x: 0.09, y: 0.57 }];
+    var fotos = (ninho.getAttribute('data-fotos') || '').split(/\s+/).filter(Boolean).map(function(u){
+      var im = new Image(); im.decoding = 'async'; im.src = u; return im;
+    });
+    var prontas = function(){ return fotos.length > 1 && fotos.every(function(f){ return f.complete && f.naturalWidth > 0; }); };
+    var rodando = false, t0 = 0;
+    var medirTela = function(){
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var w = Math.round(tela.clientWidth * dpr), h = Math.round(tela.clientHeight * dpr);
+      if (w > 0 && h > 0 && (tela.width !== w || tela.height !== h)){ tela.width = w; tela.height = h; }
+    };
+    var desenhar = function(ms){
+      var W = tela.width, H = tela.height, n = fotos.length;
+      var tt = ms % (n * VOLTA);
+      var k = Math.floor(tt / VOLTA);
+      var u = suave(clamp((tt - k * VOLTA) / VAI));
+      var fora = (k + 1) % n;
+      var z = Math.pow(S, u - 1);
+      var p = POUSO[fora % POUSO.length];
+      var q = z, ox = (p.x / (1 - S)) * (1 - z), oy = (p.y / (1 - S)) * (1 - z);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.clearRect(0, 0, W, H);
+      for (var j = 0, idx = fora; j < 9 && q * W > 1.5; j++){
+        var f = fotos[idx];
+        // cobre o quadro sem distorcer
+        var esc = Math.max(W / f.naturalWidth, H / f.naturalHeight);
+        var sw = W / esc, sh = H / esc;
+        ctx.drawImage(f, (f.naturalWidth - sw) / 2, (f.naturalHeight - sh) / 2, sw, sh, ox * W, oy * H, q * W, q * H);
+        var pp = POUSO[idx % POUSO.length];
+        ox += q * pp.x; oy += q * pp.y; q *= S;
+        idx = (idx - 1 + n) % n;
+      }
+    };
+    var volta = function(agora){
+      if (!rodando) return;
+      if (!t0) t0 = agora;
+      if (prontas()){ medirTela(); desenhar(agora - t0); }
+      requestAnimationFrame(volta);
+    };
+    Ninho = {
+      liga: function(sim){
+        if (reduz.matches){ rodando = false; Ninho.parado(); return; }
+        if (sim && !rodando){ rodando = true; requestAnimationFrame(volta); }
+        else if (!sim) rodando = false;
+      },
+      // quadro parado: a foto de fora cheia, com as outras dentro
+      parado: function(){
+        var tenta = function(){ if (prontas()){ medirTela(); desenhar(VAI); } else setTimeout(tenta, 200); };
+        tenta();
+      }
+    };
+    Ninho.parado();
+    addEventListener('resize', function(){ if (!rodando) Ninho.parado(); });
+  }
+
+  /* ---- demos só tocam quando aparecem ---- */
+  var caps = [].slice.call(document.querySelectorAll('.cap'));
+  var demos = [].slice.call(document.querySelectorAll('.demo'));
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        e.target.classList.toggle('ativo', e.isIntersecting);
+        if (Ninho && e.target === ninho) Ninho.liga(e.isIntersecting);
+      });
+    }, {threshold:0.25});
+    demos.forEach(function(d){ io.observe(d); });
+    if (!temSDA && !reduz.matches){
+      caps.forEach(function(c){ c.style.setProperty('--f', 0); c.style.transition = 'none'; });
+      var io2 = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.isIntersecting){ e.target.style.transition = ''; e.target.classList.add('visto'); e.target.style.setProperty('--f', 1); io2.unobserve(e.target); }
+        });
+      }, {threshold:0.2});
+      caps.forEach(function(c){ io2.observe(c); });
+    }
+  } else {
+    demos.forEach(function(d){ d.classList.add('ativo'); });
+    if (Ninho) Ninho.liga(true);
+  }
+
+  var pro = document.querySelector('.plano.pro');
+  if (pro && matchMedia('(hover:hover) and (pointer:fine)').matches && !reduz.matches){
+    pro.addEventListener('pointermove', function(e){
+      var r = pro.getBoundingClientRect();
+      pro.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    });
+    pro.addEventListener('pointerleave', function(){ pro.style.setProperty('--px', 0); });
+  }
+})();
+</script>
+<script>
+/* Contagem de visitas, sem cookie e sem identificar ninguém: soma 1 por dia e
+   por origem (?o=bio|dm|tiktok) e repassa a origem pro app. Detalhe na política
+   de privacidade do Quadro Carrossel. */
+(function () {
+  var CONTAR = 'https://southamerica-east1-quadro-carrossel-app.cloudfunctions.net/contar';
+  var APP = 'https://quadro-carrossel-app.web.app';
+  var ORIGENS = ['bio', 'dm', 'dm_gabriel', 'dm_quadro', 'tiktok', 'tiktok_resposta', 'post', 'stories', 'whatsapp', 'email', 'threads_gabriel', 'threads_felipe', 'threads_quadro', 'direto', 'outro'];
+  var o = '';
+  try { o = (new URLSearchParams(location.search).get('o') || '').toLowerCase().slice(0, 20); } catch (e) {}
+  o = o ? (ORIGENS.indexOf(o) >= 0 ? o : 'outro') : 'direto';
+  function conta(e) {
+    if (!/(^|\.)quadrotec\.com\.br$/.test(location.hostname)) return;
+    try { fetch(CONTAR + '?e=' + e + '&o=' + o, { mode: 'no-cors', keepalive: true, credentials: 'omit' }); } catch (x) {}
+  }
+  try {
+    if (!sessionStorage.getItem('qtVisita')) { sessionStorage.setItem('qtVisita', '1'); conta('visita'); }
+  } catch (e) { conta('visita'); }
+  document.querySelectorAll('a[href^="' + APP + '"]').forEach(function (a) {
+    var u = a.getAttribute('href');
+    if (/\/(termos|privacidade)/.test(u)) return;
+    if (o !== 'direto') a.setAttribute('href', APP + '/?o=' + o);
+    a.addEventListener('click', function () { conta('clique'); });
+  });
+})();
+</script>
+</body>
+</html>
